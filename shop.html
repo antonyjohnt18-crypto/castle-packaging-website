@@ -91,11 +91,25 @@
 .shop-total{font-size:17px}
 .shop-hp{position:absolute;left:-9999px}
 #shopQr{display:flex;justify-content:center;margin:14px 0}
+.shop-err{color:#3a2a05;background:#faf6ec;border-left:4px solid #a9791f;padding:10px 12px;border-radius:6px}
+.shop-err:empty{display:none}
+.shop-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;border:1px solid #e6dcc0;border-radius:10px;background:#faf6ec;font-size:14px}
+.shop-link{background:none;border:0;padding:0;margin-top:4px;color:#7a5a12;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;text-align:left}
+.shop-ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(13,11,8,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.shop-dlg{position:relative;background:#fff;border-radius:14px;max-width:440px;width:100%;padding:26px 24px;border-top:4px solid #a9791f;max-height:90vh;overflow:auto}
+.shop-dlg h3{margin:0 0 8px}
+.shop-dlg input,.shop-dlg textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit;margin:6px 0 10px;box-sizing:border-box}
+.shop-dlg .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.shop-x{position:absolute;right:12px;top:6px;background:none;border:0;font-size:28px;cursor:pointer;color:#555;line-height:1}
+.shop-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#0d0b08;color:#fff;padding:12px 18px;border-radius:10px;border-left:4px solid #a9791f;z-index:10000;font-size:14px;max-width:90vw}
+.shop-status{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1e6c8;font-size:12px}
+.shop-sec-h{margin:22px 0 8px;font-size:18px}
 @media(max-width:640px){.shop-form{grid-template-columns:1fr}}
 </style>
 <section id="shop">
   <div class="container">
     <div class="sec-head"><span class="tag">Online shop</span><h2 data-cms-rich="pages.shop.chooseASize">Choose your items</h2><p data-cms-rich="pages.shop.allSizesIn">Prices are before GST. GST is added at checkout.</p></div>
+    <div class="shop-bar" id="acctBar"></div>
     <div class="shop-grid" id="shopGrid"><p>Loading the shop&hellip;</p></div>
   </div>
 </section>
@@ -108,7 +122,7 @@
       <div class="shop-form" id="shopForm">
         <label>Your name *<input id="cName" maxlength="80" autocomplete="name"></label>
         <label>Mobile number *<input id="cPhone" maxlength="15" inputmode="tel" autocomplete="tel"></label>
-        <label>Email<input id="cEmail" maxlength="120" autocomplete="email"></label>
+        <label>Email (verified)<input id="cEmail" readonly placeholder="Sign in to continue"></label>
         <label>Company (optional)<input id="cCompany" maxlength="100"></label>
         <label class="full">GST number (optional, for a GST invoice)<input id="cGstin" maxlength="15"></label>
         <div class="full"><b style="font-size:13px;">How will you receive the order?</b><br>
@@ -143,6 +157,8 @@
     </div>
   </div>
 </section>
+<section class="alt" id="acctSec" style="display:none"><div class="container"><div class="shop-panel" id="acctBody"></div></div></section>
+<div class="shop-ov" id="authOv" style="display:none" role="dialog" aria-modal="true"><div class="shop-dlg"><button type="button" class="shop-x" id="authX" aria-label="Close">&times;</button><div id="authBody"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
@@ -155,13 +171,14 @@
  function load(){try{cart=JSON.parse(localStorage.getItem('cpCart')||'{}')||{};}catch(e){cart={};}}
  function save(){try{localStorage.setItem('cpCart',JSON.stringify(cart));}catch(e){}}
  function byId(id){for(var i=0;i<items.length;i++)if(items[i].id===id)return items[i];return null;}
- function post(path,body){return fetch(api()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j;});});}
+ function post(path,body){return fetch(api()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||'Something went wrong. Please try again.');er.needLogin=!!j.needLogin;throw er;}return j;});});}
  function renderGrid(){
   if(!items.length){grid.innerHTML='<p>Our online shop is opening soon. In the meantime, please <a href="quote.html">send us a request</a>.</p>';return;}
   grid.innerHTML=items.map(function(i){
    var img=i.image?'<img src="'+esc(i.image)+'" alt="'+esc(i.name)+'" loading="lazy">':'<img alt="" src="logo-square.png">';
-   return '<div class="shop-card">'+img+'<div class="b"><h3>'+esc(i.name)+'</h3><p class="d">'+esc(i.short)+'</p><div class="shop-price">'+inr(i.price)+(i.was?'<s>'+inr(i.was)+'</s>':'')+'</div><div class="shop-note">'+(i.unit?'per '+esc(i.unit)+' &middot; ':'')+'plus '+i.gstRate+'% GST</div>'+(i.available?'<div class="shop-buy"><input type="number" min="1" max="10000" value="1" aria-label="Quantity" id="q_'+esc(i.id)+'"><button class="btn btn-dark" type="button" data-add="'+esc(i.id)+'">Add to order</button></div>':'<div class="shop-note"><b>Out of stock</b></div>')+'</div></div>';
+   return '<div class="shop-card">'+img+'<div class="b"><h3>'+esc(i.name)+'</h3><p class="d">'+esc(i.short)+'</p><div class="shop-price">'+inr(i.price)+(i.was?'<s>'+inr(i.was)+'</s>':'')+'</div><div class="shop-note">'+(i.unit?'per '+esc(i.unit)+' &middot; ':'')+'plus '+i.gstRate+'% GST</div>'+(i.available?'<div class="shop-buy"><input type="number" min="1" max="10000" value="1" aria-label="Quantity" id="q_'+esc(i.id)+'"><button class="btn btn-dark" type="button" data-add="'+esc(i.id)+'">Add to order</button></div>':'<div class="shop-note"><b>Out of stock</b></div>')+'<button type="button" class="shop-link" data-wish="'+esc(i.id)+'">'+(isWish(i.id)?'Saved. Tap to remove':'Save for later')+'</button></div></div>';
   }).join('');
+  wireWish();
   grid.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-add');var q=Math.floor(Number($('q_'+id).value));if(!(q>=1))q=1;cart[id]=Math.min(10000,(cart[id]||0)+q);save();renderCart();$('cartSec').scrollIntoView({behavior:'smooth'});});});
  }
  function totals(){var net=0,gst=0;Object.keys(cart).forEach(function(id){var i=byId(id);if(!i)return;var n=Math.round(i.price*cart[id]*100)/100;net+=n;gst+=Math.round(n*i.gstRate)/100;});return {net:net,gst:gst,total:net+gst};}
@@ -194,15 +211,16 @@
  $('cPin').addEventListener('input',getQuote);
  $('placeBtn').addEventListener('click',function(){
   $('shopErr').textContent='';var btn=$('placeBtn');
+  if(!cust){openAuth();return;}
   if(fulVal()==='delivery'&&!quote){$('shopErr').textContent='Please enter a valid PIN code to see the delivery charge before placing the order.';return;}
   var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
   btn.disabled=true;btn.textContent='Placing your order...';
-  post('/shop/order',{items:list,fulfilment:document.querySelector('input[name=ful]:checked').value,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:$('cAddress').value,pincode:$('cPin').value}})
+  post('/shop/order',{token:tok,items:list,fulfilment:document.querySelector('input[name=ful]:checked').value,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:$('cAddress').value,pincode:$('cPin').value}})
   .then(function(r){order=r;cart={};save();$('stepCart').style.display='none';$('stepPay').style.display='';
    $('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
    $('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
    $('cartSec').scrollIntoView({behavior:'smooth'});})
-  .catch(function(e){$('shopErr').textContent=e.message;btn.disabled=false;btn.textContent='Place order and pay by UPI';});
+  .catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}$('shopErr').textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';});
  });
  $('paidBtn').addEventListener('click',function(){
   $('payErr').textContent='';var btn=$('paidBtn');btn.disabled=true;
@@ -210,7 +228,71 @@
   .then(function(r){$('stepPay').style.display='none';$('stepDone').style.display='';$('dOrderNo').textContent=r.orderNo;})
   .catch(function(e){$('payErr').textContent=e.message;btn.disabled=false;});
  });
- function boot(){load();
+ var tok='',cust=null,afterAuth=null;
+ var STATUS={awaiting_payment:'Awaiting payment',payment_to_verify:'Checking your payment',paid:'Paid',converted:'Being prepared',ready:'Ready',completed:'Completed',cancelled:'Cancelled'};
+ function loadTok(){try{tok=localStorage.getItem('cpTok')||'';}catch(e){tok='';}}
+ function saveTok(t){tok=t||'';try{if(t)localStorage.setItem('cpTok',t);else localStorage.removeItem('cpTok');}catch(e){}}
+ function ap(path,body){body=body||{};body.token=tok;return post(path,body);}
+ function notice(msg){var n=$('shopToast');if(!n){n=document.createElement('div');n.id='shopToast';n.className='shop-toast';document.body.appendChild(n);}n.textContent=msg;n.style.display='';clearTimeout(n._t);n._t=setTimeout(function(){n.style.display='none';},4500);}
+ function authFail(e){if(e&&e.needLogin){saveTok('');cust=null;renderBar();openAuth();}else notice((e&&e.message)||'Something went wrong. Please try again.');}
+ function isWish(id){return !!(cust&&cust.wishlist&&cust.wishlist.indexOf(id)>=0);}
+ function wireWish(){grid.querySelectorAll('[data-wish]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-wish');if(!cust){openAuth();return;}var w=(cust.wishlist||[]).slice();var k=w.indexOf(id);if(k>=0)w.splice(k,1);else w.push(id);ap('/shop/auth/wishlist',{ids:w}).then(function(r){cust.wishlist=r.wishlist;renderGrid();}).catch(authFail);});});}
+ function fillForm(){if(!cust)return;function s(id,v){var el=$(id);if(el&&!el.value&&v)el.value=v;}s('cName',cust.name);s('cPhone',cust.phone);s('cCompany',cust.company);s('cGstin',cust.gstin);s('cAddress',cust.address);s('cPin',cust.pincode);$('cEmail').value=cust.email;}
+ function renderBar(){
+  var b=$('acctBar');
+  if(!cust){b.innerHTML='<span>Sign in with your email to order, save items and see your orders.</span><button class="btn btn-outline" type="button" id="barIn">Sign in</button>';$('barIn').onclick=function(){openAuth();};}
+  else{b.innerHTML='<span>Signed in as <b>'+esc(cust.name||cust.email)+'</b></span><button class="btn btn-outline" type="button" id="barAcct">My account</button>';$('barAcct').onclick=openAcct;fillForm();}
+  var pb=$('placeBtn');if(pb&&!pb.disabled)pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';
+  if(items.length)renderGrid();
+ }
+ function closeAuth(){$('authOv').style.display='none';}
+ function dlg(html){$('authBody').innerHTML=html;$('authOv').style.display='flex';}
+ function openAuth(cb){afterAuth=cb||null;stepEmail('');}
+ function stepEmail(pre){
+  dlg('<h3>Sign in</h3><p>Enter your email address. We will send you a 6-digit code. No password needed.</p><input id="aEmail" type="email" placeholder="you@company.com" autocomplete="email" value="'+esc(pre)+'"><p class="shop-err" id="aErr"></p><div class="row"><button class="btn btn-primary" type="button" id="aSend">Send code</button></div>');
+  $('aSend').onclick=function(){var em=$('aEmail').value.trim();var b=$('aSend');b.disabled=true;b.textContent='Sending...';post('/shop/auth/request',{email:em}).then(function(){stepCode(em);}).catch(function(e){$('aErr').textContent=e.message;b.disabled=false;b.textContent='Send code';});};
+  $('aEmail').focus();
+ }
+ function stepCode(em){
+  dlg('<h3>Enter your code</h3><p>We sent a 6-digit code to <b>'+esc(em)+'</b>. It works once and expires in 10 minutes. Please also check your spam folder.</p><input id="aCode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"><p class="shop-err" id="aErr"></p><div class="row"><button class="btn btn-primary" type="button" id="aGo">Sign in</button><button class="shop-link" type="button" id="aResend">Send a new code</button><button class="shop-link" type="button" id="aBack">Use a different email</button></div>');
+  $('aGo').onclick=function(){var b=$('aGo');b.disabled=true;post('/shop/auth/verify',{email:em,code:$('aCode').value}).then(function(r){saveTok(r.token);cust=r.customer;if(r.needsProfile)stepProfile(true);else{closeAuth();renderBar();if(afterAuth)afterAuth();}}).catch(function(e){$('aErr').textContent=e.message;b.disabled=false;});};
+  $('aResend').onclick=function(){post('/shop/auth/request',{email:em}).then(function(){$('aErr').textContent='A new code has been sent.';}).catch(function(e){$('aErr').textContent=e.message;});};
+  $('aBack').onclick=function(){stepEmail(em);};
+  $('aCode').focus();
+ }
+ function profileFields(c){return '<input id="pName" placeholder="Your name *" maxlength="80" value="'+esc(c.name)+'" autocomplete="name"><input id="pPhone" placeholder="Mobile number *" maxlength="15" inputmode="tel" value="'+esc(c.phone)+'" autocomplete="tel"><input id="pCompany" placeholder="Company (optional)" maxlength="100" value="'+esc(c.company)+'"><input id="pGst" placeholder="GST number (optional)" maxlength="15" value="'+esc(c.gstin)+'"><textarea id="pAddr" rows="2" placeholder="Address (optional)" maxlength="300">'+esc(c.address)+'</textarea><input id="pPin" placeholder="PIN code (optional)" maxlength="6" inputmode="numeric" value="'+esc(c.pincode)+'">';}
+ function readProfile(){return {name:$('pName').value,phone:$('pPhone').value,company:$('pCompany').value,gstin:$('pGst').value,address:$('pAddr').value,pincode:$('pPin').value};}
+ function stepProfile(first){
+  dlg('<h3>'+(first?'Welcome':'Your details')+'</h3><p>We need your name and mobile number to process your orders. The other details save you typing next time.</p>'+profileFields(cust)+'<p class="shop-err" id="aErr"></p><div class="row"><button class="btn btn-primary" type="button" id="aSave">Save and continue</button></div>');
+  $('aSave').onclick=function(){var b=$('aSave');b.disabled=true;ap('/shop/auth/profile',readProfile()).then(function(r){cust=r.customer;closeAuth();renderBar();if(afterAuth)afterAuth();}).catch(function(e){$('aErr').textContent=e.message;b.disabled=false;});};
+ }
+ function confirmBox(title,msg,okLabel,cb){dlg('<h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p><div class="row"><button class="btn btn-primary" type="button" id="cYes">'+esc(okLabel)+'</button><button class="btn btn-outline" type="button" id="cNo">Cancel</button></div>');$('cYes').onclick=function(){closeAuth();cb();};$('cNo').onclick=closeAuth;}
+ function openAcct(){
+  if(!cust){openAuth();return;}
+  var sec=$('acctSec');sec.style.display='';sec.scrollIntoView({behavior:'smooth'});$('acctBody').innerHTML='<p>Loading your account...</p>';
+  ap('/shop/auth/me').then(function(r){
+   cust=r.customer;var h='<h2 style="margin-top:0;">My account</h2><p>Signed in as <b>'+esc(cust.email)+'</b></p>';
+   h+='<h3 class="shop-sec-h">My orders</h3>';
+   h+=(r.orders&&r.orders.length)?'<table>'+r.orders.map(function(o){return '<tr><td><b>'+esc(o.orderNo)+'</b><br><span class="shop-note">'+esc(String(o.createdAt).slice(0,10))+'</span></td><td>'+o.items.map(function(l){return esc(l.name)+' x '+esc(l.qty);}).join('<br>')+'</td><td class="n">'+inr(o.total)+'</td><td><span class="shop-status">'+esc(STATUS[o.status]||o.status)+'</span></td></tr>';}).join('')+'</table>':'<p class="shop-note">You have not placed any orders yet.</p>';
+   h+='<h3 class="shop-sec-h">Saved items</h3>';
+   var sv=(cust.wishlist||[]).map(byId).filter(Boolean);
+   h+=sv.length?'<table>'+sv.map(function(i){return '<tr><td>'+esc(i.name)+'</td><td class="n">'+inr(i.price)+'</td><td>'+(i.available?'<button class="btn btn-dark" type="button" data-sadd="'+esc(i.id)+'">Add to order</button>':'<span class="shop-note">Out of stock</span>')+'</td><td><button class="shop-link" type="button" data-srm="'+esc(i.id)+'">Remove</button></td></tr>';}).join('')+'</table>':'<p class="shop-note">Tap Save for later on any product to keep it here.</p>';
+   h+='<h3 class="shop-sec-h">My details</h3><div class="shop-form" id="acctForm" style="margin-top:0;"></div><p class="shop-err" id="acctErr"></p><button class="btn btn-primary" type="button" id="acctSave">Save my details</button>';
+   h+='<p style="margin-top:22px;"><button class="btn btn-outline" type="button" id="acctOut">Sign out</button> <button class="shop-link" type="button" id="acctDel">Delete my account</button></p>';
+   $('acctBody').innerHTML=h;
+   var f=$('acctForm');f.innerHTML='<label>Your name *<input id="xName" maxlength="80" value="'+esc(cust.name)+'"></label><label>Mobile number *<input id="xPhone" maxlength="15" value="'+esc(cust.phone)+'"></label><label>Company<input id="xCompany" maxlength="100" value="'+esc(cust.company)+'"></label><label>GST number<input id="xGst" maxlength="15" value="'+esc(cust.gstin)+'"></label><label class="full">Address<textarea id="xAddr" rows="2" maxlength="300">'+esc(cust.address)+'</textarea></label><label>PIN code<input id="xPin" maxlength="6" value="'+esc(cust.pincode)+'"></label>';
+   $('acctSave').onclick=function(){ap('/shop/auth/profile',{name:$('xName').value,phone:$('xPhone').value,company:$('xCompany').value,gstin:$('xGst').value,address:$('xAddr').value,pincode:$('xPin').value}).then(function(x){cust=x.customer;$('acctErr').textContent='';notice('Your details are saved.');renderBar();}).catch(function(e){if(e.needLogin)authFail(e);else $('acctErr').textContent=e.message;});};
+   $('acctOut').onclick=function(){ap('/shop/auth/logout').catch(function(){});saveTok('');cust=null;sec.style.display='none';renderBar();notice('You are signed out.');};
+   $('acctDel').onclick=function(){confirmBox('Delete your account?','This removes your saved details and saved items. We keep order and invoice records that the law requires us to keep.','Delete my account',function(){ap('/shop/auth/delete').then(function(){saveTok('');cust=null;sec.style.display='none';renderBar();notice('Your account has been deleted.');}).catch(authFail);});};
+   $('acctBody').querySelectorAll('[data-sadd]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-sadd');cart[id]=Math.min(10000,(cart[id]||0)+1);save();renderCart();notice('Added to your order.');};});
+   $('acctBody').querySelectorAll('[data-srm]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-srm');var w=(cust.wishlist||[]).filter(function(x){return x!==id;});ap('/shop/auth/wishlist',{ids:w}).then(function(x){cust.wishlist=x.wishlist;openAcct();renderGrid();}).catch(authFail);};});
+  }).catch(authFail);
+ }
+ $('authX').onclick=closeAuth;
+ $('authOv').addEventListener('click',function(e){if(e.target===$('authOv'))closeAuth();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAuth();});
+ function restore(){if(!tok)return;ap('/shop/auth/me').then(function(r){cust=r.customer;renderBar();}).catch(function(e){if(e&&e.needLogin)saveTok('');});}
+ function boot(){load();loadTok();renderBar();restore();
  fetch(api()+'/shop/catalog').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});}).then(function(j){items=j.items||[];renderGrid();renderCart();}).catch(function(){grid.innerHTML='<p>The shop could not be loaded. Please <a href="quote.html">send us a request</a>.</p>';});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
