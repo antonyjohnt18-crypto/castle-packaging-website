@@ -116,6 +116,31 @@
 #placeBtn,#paidBtn{margin-top:14px;width:100%;justify-content:center}
 @media(max-width:640px){.shop-grid{grid-template-columns:1fr 1fr;gap:12px}.shop-card img{height:140px}.shop-card .b{padding:10px}.shop-buy{flex-wrap:wrap}.shop-buy input{width:100%}.shop-bar{font-size:13px}.shop-panel{padding:14px}}
 @media(max-width:400px){.shop-grid{grid-template-columns:1fr}}
+.co-h{display:flex;align-items:center;gap:10px;font-family:Georgia,"Times New Roman",serif;font-size:18px;margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.1)}
+.co-h span{width:24px;height:24px;border-radius:50%;background:#0d0b08;color:#e5c474;display:flex;align-items:center;justify-content:center;font:700 12px/1 Montserrat,sans-serif;flex:none}
+.ci-head,.ci-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 72px 74px 100px;gap:10px;align-items:start;font-size:14px}
+.ci-head{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0 0 8px;border-bottom:1px solid rgba(0,0,0,.1)}
+.ci-row{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.ci-row .n,.ci-head .n{text-align:right}
+.ci-name b{display:block;margin-bottom:2px}
+.ci-name .shop-note{display:block}
+.ci-row .q{width:62px}
+.co-opts{display:grid;gap:10px}
+.co-opt{display:flex;gap:12px;align-items:flex-start;border:1px solid #d8cfb4;border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+.co-opt input{margin-top:4px}
+.co-opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;font-weight:400}
+.co-opt:has(input:checked){border-color:#a9791f;background:#faf6ec;box-shadow:inset 3px 0 0 #a9791f}
+.co-addr{margin-top:12px;padding:14px;border:1px dashed #cdbf98;border-radius:10px;font-size:14px;background:#fff}
+.co-same{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:8px}
+.co-sum{border:1px solid #e3dcc8;border-radius:10px;padding:14px 16px;background:#faf6ec}
+.sum-r{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14.5px}
+.sum-t{border-top:1px solid #d8cfb4;margin-top:6px;padding-top:10px;font-size:18px;font-weight:700}
+.co-note{display:flex;flex-direction:column;gap:4px;font-size:13px;margin-top:16px}
+.co-note textarea{padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit}
+.co-terms{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:14px}
+.co-terms input{margin-top:3px}
+@media(max-width:560px){.ci-head{display:none}.ci-row{grid-template-columns:1fr 1fr;gap:8px 12px}.ci-name{grid-column:1/-1}.ci-row [data-l]:before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.ci-row .n{text-align:left}}
+
 #shop{padding-top:34px}
 .shop-top h1{font-size:34px;margin:0 0 6px}
 .shop-top p{margin:0 0 14px;color:var(--muted)}
@@ -194,30 +219,46 @@ body.in-acct #acctSec{padding-top:36px}
 <div class="cart-back" id="cartBack"></div>
 <section id="cartSec" style="display:none" aria-label="Your order"><button type="button" class="cart-x" id="cartX" aria-label="Close">&times;</button><div class="cart-in">
     <div class="shop-panel" id="stepCart">
-      <h2 style="margin-top:0;">Your order</h2>
+      <h2 style="margin-top:0;">Your order <span class="shop-note" id="cartCount"></span></h2>
       <div id="cartEmpty" class="empty" style="display:none"><h3>Your order is empty</h3><p class="shop-note">Add items from the shop to start an order.</p><button class="btn btn-dark" type="button" id="cartShopBtn">Continue shopping</button></div>
       <div id="cartBody">
-      <table id="cartTable"></table>
-      <p class="shop-total" id="cartTotals"></p>
-      <div class="shop-form" id="shopForm">
-        <label>Your name *<input id="cName" maxlength="80" autocomplete="name"></label>
-        <label>Mobile number *<input id="cPhone" maxlength="15" inputmode="tel" autocomplete="tel"></label>
-        <label>Email (verified)<input id="cEmail" readonly placeholder="Sign in to continue"></label>
-        <label>Company (optional)<input id="cCompany" maxlength="100"></label>
-        <label class="full">GST number (optional, for a GST invoice)<input id="cGstin" maxlength="15"></label>
-        <div class="full"><b style="font-size:13px;">How will you receive the order?</b><br>
-          <label style="flex-direction:row;gap:8px;align-items:center;margin-top:6px;"><input type="radio" name="ful" value="pickup" checked> I will collect it from Castle Packaging, Bengaluru</label>
-          <label style="flex-direction:row;gap:8px;align-items:center;margin-top:6px;"><input type="radio" name="ful" value="own_courier"> My own courier or transport will collect it</label>
-          <label style="flex-direction:row;gap:8px;align-items:center;margin-top:6px;"><input type="radio" name="ful" value="delivery"> Deliver to my address by Castle Packaging (delivery charge added)</label>
+        <h3 class="co-h"><span>1</span>Items</h3>
+        <div class="co-items" id="cartTable"></div>
+        <h3 class="co-h"><span>2</span>Billing details</h3>
+        <p class="shop-note" style="margin:-4px 0 10px;">These details appear on your GST invoice.</p>
+        <div class="shop-form" id="shopForm" style="margin-top:0;">
+          <label>Your name *<input id="cName" maxlength="80" autocomplete="name"></label>
+          <label>Mobile number *<input id="cPhone" maxlength="15" inputmode="tel" autocomplete="tel"></label>
+          <label>Email (verified)<input id="cEmail" readonly placeholder="Sign in to continue"></label>
+          <label>Company name (optional)<input id="cCompany" maxlength="100" autocomplete="organization"></label>
+          <label class="full">GST number (optional, to claim input credit)<input id="cGstin" maxlength="15" autocapitalize="characters"></label>
+          <label class="full">Billing address *<textarea id="cBillAddr" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
+          <label>Billing PIN code *<input id="cBillPin" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
+          <input class="shop-hp" id="cWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
-        <label class="full" id="addrWrap" style="display:none"><span id="addrLbl">Address *</span><textarea id="cAddress" rows="2" maxlength="300"></textarea></label>
-        <label id="pinWrap" style="display:none">PIN code *<input id="cPin" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
-        <div id="delBox" class="full shop-note" style="display:none"></div>
-        <label class="full">Note (optional)<textarea id="cNote" rows="2" maxlength="300"></textarea></label>
-        <input class="shop-hp" id="cWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <h3 class="co-h"><span>3</span>Delivery</h3>
+        <div class="co-opts">
+          <label class="co-opt"><input type="radio" name="ful" value="pickup" checked><span><b>Collect from our factory</b><small>Castle Packaging, Kempapura, Bengaluru. We tell you when it is ready.</small></span></label>
+          <label class="co-opt"><input type="radio" name="ful" value="own_courier"><span><b>My own courier or transport</b><small>You arrange the pickup. We pack it and hand it over.</small></span></label>
+          <label class="co-opt"><input type="radio" name="ful" value="delivery"><span><b>Delivery by Castle Packaging</b><small>Charge depends on your PIN code and the weight of the order. GST is included in the charge.</small></span></label>
+        </div>
+        <div id="pickBox" class="co-addr"><b>Collection address</b><br>Castle Packaging, No. 11, Pipe Line Road, Balaji Layout, Kempapura, Bengaluru 560090. Please collect during our working hours.</div>
+        <div id="delBlock" class="co-addr" style="display:none">
+          <b id="addrTitle">Delivery address</b>
+          <label class="co-same"><input type="checkbox" id="cSame" checked> Same as my billing address</label>
+          <div class="shop-form" style="margin-top:8px;">
+            <label class="full" id="addrWrap" style="display:none">Address *<textarea id="cAddress" rows="2" maxlength="300"></textarea></label>
+            <label id="pinWrap" style="display:none">PIN code *<input id="cPin" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
+          </div>
+          <div id="delBox" class="shop-note" style="display:none"></div>
+        </div>
+        <h3 class="co-h"><span>4</span>Order summary</h3>
+        <div class="co-sum" id="cartTotals"></div>
+        <label class="co-note">Note for us (optional)<textarea id="cNote" rows="2" maxlength="300"></textarea></label>
+        <label class="co-terms"><input type="checkbox" id="cTerms"> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Order Policy</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+        <p class="shop-err" id="shopErr"></p>
+        <button class="btn btn-primary" id="placeBtn" type="button">Place order and pay by UPI</button>
       </div>
-      <p class="shop-err" id="shopErr"></p>
-      <button class="btn btn-primary" id="placeBtn" type="button">Place order and pay by UPI</button></div>
     </div>
     <div class="shop-panel" id="stepPay" style="display:none">
       <h2 style="margin-top:0;">Pay by UPI</h2>
@@ -261,46 +302,68 @@ body.in-acct #acctSec{padding-top:36px}
   wireWish();
   grid.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-add');var q=Math.floor(Number($('q_'+id).value));if(!(q>=1))q=1;cart[id]=Math.min(10000,(cart[id]||0)+q);save();renderCart();toastAct('Added to your order.','View order',openCart);});});
  }
- function totals(){var net=0,gst=0;Object.keys(cart).forEach(function(id){var i=byId(id);if(!i)return;var n=Math.round(i.price*cart[id]*100)/100;net+=n;gst+=Math.round(n*i.gstRate)/100;});return {net:net,gst:gst,total:net+gst};}
- function renderCart(){
-  Object.keys(cart).forEach(function(id){if(!byId(id)||!(cart[id]>0))delete cart[id];});
-  var ids=Object.keys(cart);var cb=$('cartBody'),ce=$('cartEmpty');if(cb)cb.style.display=ids.length?'':'none';if(ce)ce.style.display=ids.length?'none':'';if(!ids.length){$('cartTable').innerHTML='';$('cartTotals').innerHTML='';return;}
-  var rows='<tr><th>Item</th><th class="n">Price</th><th>Qty</th><th class="n">Amount</th><th></th></tr>';
-  ids.forEach(function(id){var i=byId(id);rows+='<tr><td>'+esc(i.name)+'</td><td class="n">'+inr(i.price)+'</td><td><input class="q" type="number" min="1" max="10000" value="'+cart[id]+'" data-q="'+esc(id)+'"></td><td class="n">'+inr(i.price*cart[id])+'</td><td><button type="button" class="btn btn-outline" data-rm="'+esc(id)+'" aria-label="Remove">Remove</button></td></tr>';});
-  $('cartTable').innerHTML=rows;
-  renderTotals();if(fulVal()==='delivery')getQuote();
-  $('cartTable').querySelectorAll('[data-q]').forEach(function(x){x.addEventListener('change',function(){var q=Math.floor(Number(x.value));if(q>=1){cart[x.getAttribute('data-q')]=Math.min(10000,q);}save();renderCart();});});
-  $('cartTable').querySelectorAll('[data-rm]').forEach(function(x){x.addEventListener('click',function(){delete cart[x.getAttribute('data-rm')];save();renderCart();});});
- }
- var quote=null,qTimer=null;
- function fulVal(){var c=document.querySelector('input[name=ful]:checked');return c?c.value:'pickup';}
- function renderTotals(){var t=totals();var d=(fulVal()==='delivery'&&quote)?quote:null;var tot=t.total+(d?d.total:0);$('cartTotals').innerHTML='Subtotal '+inr(t.net)+' &middot; GST '+inr(t.gst)+(d?' &middot; Delivery '+inr(d.total)+' (incl. GST)':'')+' &middot; <b>Total '+inr(tot)+'</b>';}
- function getQuote(){
-  clearTimeout(qTimer);quote=null;var box=$('delBox');var pin=$('cPin').value.replace(/\D/g,'');
-  if(!Object.keys(cart).length)return;
-  if(pin.length!==6){box.textContent='Enter your 6-digit PIN code to see the delivery charge.';renderTotals();return;}
-  box.textContent='Checking the delivery charge...';
-  qTimer=setTimeout(function(){
-   post('/shop/delivery-quote',{items:Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};}),pincode:pin}).then(function(q){quote=q;box.innerHTML='Delivery to PIN '+esc(pin)+' ('+esc(q.zone)+', about '+q.weightKg+' kg): <b>'+inr(q.net)+'</b> + '+q.gstRate+'% GST '+inr(q.gst);renderTotals();}).catch(function(e){quote=null;box.textContent=e.message;renderTotals();});
-  },300);
- }
- function applyFul(){var f=fulVal();$('addrWrap').style.display=f==='pickup'?'none':'';$('pinWrap').style.display=f==='delivery'?'':'none';$('delBox').style.display=f==='delivery'?'':'none';$('addrLbl').textContent=f==='delivery'?'Delivery address *':'Address for your courier or transport *';if(f==='delivery')getQuote();else{quote=null;renderTotals();}}
- document.querySelectorAll('input[name=ful]').forEach(function(r){r.addEventListener('change',applyFul);});
- $('cPin').addEventListener('input',getQuote);
- $('placeBtn').addEventListener('click',function(){
-  $('shopErr').textContent='';var btn=$('placeBtn');
-  if(!cust){openAuth();return;}
-  if(fulVal()==='delivery'&&!quote){$('shopErr').textContent='Please enter a valid PIN code to see the delivery charge before placing the order.';return;}
-  var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
-  btn.disabled=true;btn.textContent='Placing your order...';
-  post('/shop/order',{token:tok,items:list,fulfilment:document.querySelector('input[name=ful]:checked').value,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:$('cAddress').value,pincode:$('cPin').value}})
-  .then(function(r){order=r;cart={};save();$('stepCart').style.display='none';$('stepPay').style.display='';
-   $('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
-   $('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
-   $('cartSec').scrollTop=0;})
-  .catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}$('shopErr').textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';});
- });
- $('paidBtn').addEventListener('click',function(){
+ function totals(){var net=0,gst=0,by={};Object.keys(cart).forEach(function(id){var i=byId(id);if(!i)return;var n=Math.round(i.price*cart[id]*100)/100;var g=Math.round(n*i.gstRate)/100;net+=n;gst+=g;by[i.gstRate]=(by[i.gstRate]||0)+g;});return {net:net,gst:gst,by:by,total:net+gst};}
+var quote=null,qTimer=null;
+function fulVal(){var c=document.querySelector('input[name=ful]:checked');return c?c.value:'pickup';}
+function same(){var c=$('cSame');return !c||c.checked;}
+function delPin(){return String(same()?$('cBillPin').value:$('cPin').value).replace(/\D/g,'');}
+function renderCart(){
+Object.keys(cart).forEach(function(id){if(!byId(id)||!(cart[id]>0))delete cart[id];});
+var ids=Object.keys(cart);var cb=$('cartBody'),ce=$('cartEmpty');
+if(cb)cb.style.display=ids.length?'':'none';if(ce)ce.style.display=ids.length?'none':'';
+$('cartCount').textContent=ids.length?'('+ids.length+(ids.length===1?' item':' items')+')':'';
+if(!ids.length){$('cartTable').innerHTML='';$('cartTotals').innerHTML='';return;}
+var h='<div class="ci-head"><span>Item</span><span class="n">Rate</span><span>Qty</span><span class="n">GST</span><span class="n">Amount</span></div>';
+ids.forEach(function(id){var i=byId(id);var net=Math.round(i.price*cart[id]*100)/100;var g=Math.round(net*i.gstRate)/100;
+h+='<div class="ci-row"><div class="ci-name"><b>'+esc(i.name)+'</b>'+(i.unit?'<span class="shop-note">per '+esc(i.unit)+'</span>':'')+'<button type="button" class="shop-link" data-rm="'+esc(id)+'">Remove</button></div><div class="n" data-l="Rate">'+inr(i.price)+'</div><div data-l="Qty"><input class="q" type="number" min="1" max="10000" value="'+cart[id]+'" data-q="'+esc(id)+'" aria-label="Quantity"></div><div class="n" data-l="GST">'+i.gstRate+'%<br><span class="shop-note">'+inr(g)+'</span></div><div class="n" data-l="Amount"><b>'+inr(net+g)+'</b><br><span class="shop-note">'+inr(net)+' + GST</span></div></div>';});
+$('cartTable').innerHTML=h;
+renderTotals();if(fulVal()==='delivery')getQuote();
+$('cartTable').querySelectorAll('[data-q]').forEach(function(x){x.addEventListener('change',function(){var q=Math.floor(Number(x.value));if(q>=1){cart[x.getAttribute('data-q')]=Math.min(10000,q);}save();renderCart();});});
+$('cartTable').querySelectorAll('[data-rm]').forEach(function(x){x.addEventListener('click',function(){delete cart[x.getAttribute('data-rm')];save();renderCart();});});
+}
+function renderTotals(){var t=totals();var d=(fulVal()==='delivery'&&quote)?quote:null;var tot=t.total+(d?d.total:0);
+var g='';Object.keys(t.by).sort(function(x,y){return x-y;}).forEach(function(r){g+='<div class="sum-r"><span>GST @ '+r+'%</span><span>'+inr(t.by[r])+'</span></div>';});
+var dl='';if(fulVal()==='delivery'){dl='<div class="sum-r"><span>Delivery charge</span><span>'+(d?inr(d.net):'Enter PIN code')+'</span></div>'+(d?'<div class="sum-r"><span>GST on delivery @ '+d.gstRate+'%</span><span>'+inr(d.gst)+'</span></div>':'');}
+$('cartTotals').innerHTML='<div class="sum-r"><span>Items (before GST)</span><span>'+inr(t.net)+'</span></div>'+g+dl+'<div class="sum-r sum-t"><span>Total payable</span><span>'+inr(tot)+'</span></div><p class="shop-note" style="margin:8px 0 0;">All prices in rupees, GST included in the total. You pay by UPI on the next step.</p>';}
+function getQuote(){
+clearTimeout(qTimer);quote=null;var box=$('delBox');var pin=delPin();
+if(!Object.keys(cart).length)return;
+if(pin.length!==6){box.textContent='Enter the 6-digit PIN code to see the delivery charge.';renderTotals();return;}
+box.textContent='Checking the delivery charge...';
+qTimer=setTimeout(function(){
+post('/shop/delivery-quote',{items:Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};}),pincode:pin}).then(function(q){quote=q;box.innerHTML='Delivery to PIN '+esc(pin)+' ('+esc(q.zone)+', about '+q.weightKg+' kg): <b>'+inr(q.net)+'</b> + '+q.gstRate+'% GST '+inr(q.gst)+' = <b>'+inr(q.total)+'</b>';renderTotals();}).catch(function(e){quote=null;box.textContent=e.message;renderTotals();});
+},300);
+}
+function applyFul(){var f=fulVal();
+$('pickBox').style.display=f==='pickup'?'':'none';
+$('delBlock').style.display=f==='pickup'?'none':'';
+$('addrTitle').textContent=f==='delivery'?'Delivery address':'Address for your courier or transport';
+var sm=same();$('addrWrap').style.display=sm?'none':'';$('pinWrap').style.display=sm?'none':'';
+$('delBox').style.display=f==='delivery'?'':'none';
+if(f==='delivery')getQuote();else{quote=null;renderTotals();}}
+document.querySelectorAll('input[name=ful]').forEach(function(r){r.addEventListener('change',applyFul);});
+$('cSame').addEventListener('change',applyFul);
+$('cPin').addEventListener('input',getQuote);$('cBillPin').addEventListener('input',function(){if(fulVal()==='delivery'&&same())getQuote();});
+$('placeBtn').addEventListener('click',function(){
+var er=$('shopErr');er.textContent='';var btn=$('placeBtn');
+if(!cust){openAuth();return;}
+var f=fulVal(),sm=same();
+if(!$('cName').value.trim()||!$('cPhone').value.trim()){er.textContent='Please enter your name and mobile number.';return;}
+if(!$('cBillAddr').value.trim()||$('cBillPin').value.replace(/\D/g,'').length!==6){er.textContent='Please enter your billing address and a 6-digit PIN code.';return;}
+if(f!=='pickup'&&!sm&&(!$('cAddress').value.trim()||$('cPin').value.replace(/\D/g,'').length!==6)){er.textContent='Please enter the address and 6-digit PIN code for '+(f==='delivery'?'delivery':'your courier')+'.';return;}
+if(f==='delivery'&&!quote){er.textContent='Please enter a valid PIN code to see the delivery charge before placing the order.';return;}
+if(!$('cTerms').checked){er.textContent='Please accept the Terms & Order Policy to continue.';return;}
+var dA=f==='pickup'?'':(sm?$('cBillAddr').value:$('cAddress').value),dP=f==='pickup'?'':(sm?$('cBillPin').value:$('cPin').value);
+var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
+btn.disabled=true;btn.textContent='Placing your order...';
+post('/shop/order',{token:tok,items:list,fulfilment:f,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:dA,pincode:dP,billingAddress:$('cBillAddr').value,billingPincode:$('cBillPin').value}})
+.then(function(r){order=r;cart={};save();$('stepCart').style.display='none';$('stepPay').style.display='';
+$('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
+$('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
+$('cartSec').scrollTop=0;})
+.catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}er.textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';});
+});
+$('paidBtn').addEventListener('click',function(){
   $('payErr').textContent='';var btn=$('paidBtn');btn.disabled=true;
   post('/shop/pay',{orderId:order.orderId,token:order.token,utr:$('pUtr').value})
   .then(function(r){$('stepPay').style.display='none';$('stepDone').style.display='';$('dOrderNo').textContent=r.orderNo;})
@@ -315,8 +378,8 @@ body.in-acct #acctSec{padding-top:36px}
  function authFail(e){if(e&&e.needLogin){saveTok('');cust=null;renderBar();openAuth();}else notice((e&&e.message)||'Something went wrong. Please try again.');}
  function isWish(id){return !!(cust&&cust.wishlist&&cust.wishlist.indexOf(id)>=0);}
  function wireWish(){grid.querySelectorAll('[data-wish]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-wish');if(!cust){openAuth();return;}var w=(cust.wishlist||[]).slice();var k=w.indexOf(id);if(k>=0)w.splice(k,1);else w.push(id);ap('/shop/auth/wishlist',{ids:w}).then(function(r){cust.wishlist=r.wishlist;renderGrid();}).catch(authFail);});});}
- function fillForm(){if(!cust)return;function s(id,v){var el=$(id);if(el&&!el.value&&v)el.value=v;}s('cName',cust.name);s('cPhone',cust.phone);s('cCompany',cust.company);s('cGstin',cust.gstin);s('cAddress',cust.address);s('cPin',cust.pincode);$('cEmail').value=cust.email;}
- function renderBar(){
+ function fillForm(){if(!cust)return;function s(id,v){var el=$(id);if(el&&!el.value&&v)el.value=v;}s('cName',cust.name);s('cPhone',cust.phone);s('cCompany',cust.company);s('cGstin',cust.gstin);s('cBillAddr',cust.address);s('cBillPin',cust.pincode);$('cEmail').value=cust.email;}
+function renderBar(){
 try{if(cust)localStorage.setItem('cpAcct',JSON.stringify({n:cust.name||'',e:cust.email||''}));else if(!tok)localStorage.removeItem('cpAcct');}catch(e){}
 if(cust)fillForm();
 if(window.cpPaintCart)window.cpPaintCart();
