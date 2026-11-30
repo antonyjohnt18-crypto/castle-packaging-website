@@ -123,6 +123,54 @@
 #placeBtn,#paidBtn{margin-top:14px;width:100%;justify-content:center}
 @media(max-width:640px){.shop-grid{grid-template-columns:1fr 1fr;gap:12px}.shop-card img{height:140px}.shop-card .b{padding:10px}.shop-buy{flex-wrap:wrap}.shop-buy input{width:100%}.shop-bar{font-size:13px}.shop-panel{padding:14px}}
 @media(max-width:400px){.shop-grid{grid-template-columns:1fr}}
+.shop-bar{background:#fff;border-color:#e3dcc8;box-shadow:0 2px 10px rgba(13,11,8,.04)}
+.bar-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar-cart{background:#0d0b08;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.bar-cart em{font-style:normal;background:#a9791f;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+.bar-me{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cdbf98;border-radius:8px;padding:5px 12px 5px 5px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.bar-menu{position:relative}
+.bar-dd{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:210px;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:10px;box-shadow:0 12px 30px rgba(13,11,8,.16);padding:6px;z-index:50}
+.bar-dd.open{display:block}
+.bar-dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+.bar-dd button:hover{background:#faf6ec}
+.acct-av{width:42px;height:42px;border-radius:50%;background:#0d0b08;color:#e5c474;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.03em;flex:none}
+.acct-av.sm{width:28px;height:28px;font-size:11px}
+.acct{display:grid;grid-template-columns:270px 1fr;gap:28px;align-items:start}
+.acct-side{background:#fff;border:1px solid rgba(0,0,0,.12);border-top:4px solid #a9791f;border-radius:12px;padding:18px;position:sticky;top:90px}
+.acct-me{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.08);margin-bottom:10px}
+.acct-me b{display:block;font-size:15px}
+.acct-me span:not(.acct-av){display:block;font-size:12.5px;color:var(--muted);word-break:break-all}
+.acct-nav button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:11px 12px;font:inherit;font-size:14.5px;cursor:pointer;color:#2b2418}
+.acct-nav button:hover{background:#faf6ec}
+.acct-nav button.on{background:#faf6ec;font-weight:600;box-shadow:inset 3px 0 0 #a9791f}
+.acct-nav i{font-style:normal;font-size:12px;background:#f1e6c8;border-radius:999px;padding:1px 8px}
+.acct-back{margin-top:12px;background:none;border:0;padding:8px 12px;font:inherit;font-size:13px;color:#7a5a12;cursor:pointer;text-decoration:underline}
+.acct-main h2{font-family:Georgia,"Times New Roman",serif;font-size:26px;margin:0 0 16px}
+.ord{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.ord-h{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;background:#faf6ec;padding:14px 18px;border-bottom:1px solid #eadfc2;font-size:14px}
+.l{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ord-b{padding:16px 18px}
+.ord-items{list-style:none;margin:0 0 18px;padding:0;font-size:14.5px}
+.ord-items li{padding:4px 0}
+.steps{display:flex;margin:6px 0 12px;padding:0;list-style:none}
+.steps li{flex:1;position:relative;text-align:center;font-size:12px;color:var(--muted);padding-top:26px}
+.steps li:before{content:"";position:absolute;top:6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#e3dcc8;z-index:1}
+.steps li:after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:2px;background:#e3dcc8}
+.steps li:first-child:after{display:none}
+.steps li.done:before,.steps li.done:after{background:#a9791f}
+.steps li.cur{color:#0d0b08;font-weight:600}
+.steps li.cur:before{box-shadow:0 0 0 4px rgba(169,121,31,.25)}
+.ord-note{font-size:13.5px;background:#faf6ec;border-left:4px solid #a9791f;padding:10px 12px;border-radius:6px}
+.ord-track{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:12px;padding:12px 14px;border:1px dashed #cdbf98;border-radius:8px;font-size:14px}
+.shop-status.st-ok{background:#dcefd9;color:#1f5a1c}
+.shop-status.st-bad{background:#f6dcd8;color:#8a2218}
+.empty{text-align:center;background:#fff;border:1px dashed #cdbf98;border-radius:12px;padding:44px 20px}
+.empty h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 8px}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+body.in-acct .breadcrumb-hero,body.in-acct .howit,body.in-acct .ctasec,body.in-acct #cartSec{display:none!important}
+body.in-acct #acctSec{padding-top:36px}
+@media(max-width:820px){.acct{grid-template-columns:1fr}.acct-side{position:static}.acct-nav{display:flex;flex-wrap:wrap;gap:6px}.acct-nav button{width:auto}.steps li{font-size:10px}.bar-act{width:100%}}
+
 @media(max-width:640px){.shop-form{grid-template-columns:1fr}}
 </style>
 <section id="shop">
@@ -177,7 +225,7 @@
     </div>
   </div>
 </section>
-<section class="alt" id="acctSec" style="display:none"><div class="container"><div class="shop-panel" id="acctBody"></div></div></section>
+<section class="alt" id="acctSec" style="display:none"><div class="container"><div class="acct"><aside class="acct-side" id="acctSide"></aside><div class="acct-main" id="acctMain"></div></div></div></section>
 <div class="shop-ov" id="authOv" style="display:none" role="dialog" aria-modal="true"><div class="shop-dlg"><button type="button" class="shop-x" id="authX" aria-label="Close">&times;</button><div id="authBody"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -189,7 +237,7 @@
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
  function inr(n){return '₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
  function load(){try{cart=JSON.parse(localStorage.getItem('cpCart')||'{}')||{};}catch(e){cart={};}}
- function save(){try{localStorage.setItem('cpCart',JSON.stringify(cart));}catch(e){}if(window.cpPaintCart)window.cpPaintCart();}
+ function save(){try{localStorage.setItem('cpCart',JSON.stringify(cart));}catch(e){}if(window.cpPaintCart)window.cpPaintCart();updCnt();}
  function byId(id){for(var i=0;i<items.length;i++)if(items[i].id===id)return items[i];return null;}
  function post(path,body){return fetch(api()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||'Something went wrong. Please try again.');er.needLogin=!!j.needLogin;throw er;}return j;});});}
  function renderGrid(){
@@ -259,13 +307,19 @@
  function wireWish(){grid.querySelectorAll('[data-wish]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-wish');if(!cust){openAuth();return;}var w=(cust.wishlist||[]).slice();var k=w.indexOf(id);if(k>=0)w.splice(k,1);else w.push(id);ap('/shop/auth/wishlist',{ids:w}).then(function(r){cust.wishlist=r.wishlist;renderGrid();}).catch(authFail);});});}
  function fillForm(){if(!cust)return;function s(id,v){var el=$(id);if(el&&!el.value&&v)el.value=v;}s('cName',cust.name);s('cPhone',cust.phone);s('cCompany',cust.company);s('cGstin',cust.gstin);s('cAddress',cust.address);s('cPin',cust.pincode);$('cEmail').value=cust.email;}
  function renderBar(){
-  var b=$('acctBar');
-  if(!cust){b.innerHTML='<span>Sign in with your email to order, save items and see your orders.</span><button class="btn btn-outline" type="button" id="barIn">Sign in</button>';$('barIn').onclick=function(){openAuth();};}
-  else{b.innerHTML='<span>Signed in as <b>'+esc(cust.name||cust.email)+'</b></span><button class="btn btn-outline" type="button" id="barAcct">My account</button>';$('barAcct').onclick=openAcct;fillForm();}
-  var pb=$('placeBtn');if(pb&&!pb.disabled)pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';
-  if(items.length)renderGrid();
- }
- function closeAuth(){$('authOv').style.display='none';}
+var b=$('acctBar');
+var cartBtn='<button class="bar-cart" type="button" id="barCart">Cart <em id="barCnt">'+cartLines()+'</em></button>';
+if(!cust){b.innerHTML='<span class="bar-msg">Welcome. Sign in to order, save items and track your orders.</span><div class="bar-act"><button class="btn btn-outline" type="button" id="barIn">Sign in</button>'+cartBtn+'</div>';$('barIn').onclick=function(){openAuth();};}
+else{var fn=String(cust.name||cust.email).split(' ')[0];b.innerHTML='<span class="bar-msg">Hello, <b>'+esc(fn)+'</b></span><div class="bar-act"><div class="bar-menu"><button type="button" class="bar-me" id="barAcct" aria-haspopup="true"><span class="acct-av sm">'+esc(initials())+'</span>My account &#9662;</button><div class="bar-dd" id="barDd"><button type="button" data-go="orders">My orders</button><button type="button" data-go="saved">Saved items</button><button type="button" data-go="profile">Profile and address</button><button type="button" data-go="out">Sign out</button></div></div>'+cartBtn+'</div>';
+$('barAcct').onclick=function(e){e.stopPropagation();$('barDd').classList.toggle('open');};
+$('barDd').querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(){var g=x.getAttribute('data-go');$('barDd').classList.remove('open');if(g==='out')doSignOut();else openAcct(g);};});
+fillForm();}
+$('barCart').onclick=function(){if(!cartLines()){notice('Your cart is empty. Add an item to start an order.');return;}$('cartSec').scrollIntoView({behavior:'smooth'});};
+var pb=$('placeBtn');if(pb&&!pb.disabled)pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';
+if(items.length)renderGrid();
+}
+document.addEventListener('click',function(){var d=$('barDd');if(d)d.classList.remove('open');});
+function closeAuth(){$('authOv').style.display='none';}
  function dlg(html){$('authBody').innerHTML=html;$('authOv').style.display='flex';}
  function openAuth(cb){afterAuth=cb||null;stepEmail('');}
  function stepEmail(pre){
@@ -287,38 +341,73 @@
   $('aSave').onclick=function(){var b=$('aSave');b.disabled=true;ap('/shop/auth/profile',readProfile()).then(function(r){cust=r.customer;closeAuth();renderBar();if(afterAuth)afterAuth();}).catch(function(e){$('aErr').textContent=e.message;b.disabled=false;});};
  }
  function confirmBox(title,msg,okLabel,cb){dlg('<h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p><div class="row"><button class="btn btn-primary" type="button" id="cYes">'+esc(okLabel)+'</button><button class="btn btn-outline" type="button" id="cNo">Cancel</button></div>');$('cYes').onclick=function(){closeAuth();cb();};$('cNo').onclick=closeAuth;}
- function openAcct(){
-  if(!cust){openAuth();return;}
-  var sec=$('acctSec');sec.style.display='';sec.scrollIntoView({behavior:'smooth'});$('acctBody').innerHTML='<p>Loading your account...</p>';
-  ap('/shop/auth/me').then(function(r){
-   cust=r.customer;var h='<h2 style="margin-top:0;">My account</h2><p>Signed in as <b>'+esc(cust.email)+'</b></p>';
-   h+='<h3 class="shop-sec-h">My orders</h3>';
-   h+=(r.orders&&r.orders.length)?'<table>'+r.orders.map(function(o){return '<tr><td><b>'+esc(o.orderNo)+'</b><br><span class="shop-note">'+esc(String(o.createdAt).slice(0,10))+'</span></td><td>'+o.items.map(function(l){return esc(l.name)+' x '+esc(l.qty);}).join('<br>')+'</td><td class="n">'+inr(o.total)+'</td><td><span class="shop-status">'+esc(STATUS[o.status]||o.status)+'</span>'+(o.tracking?'<br><span class="shop-note">'+esc(o.tracking.courier)+' &middot; '+esc(o.tracking.number)+(o.tracking.url?' &middot; <a href="'+esc(o.tracking.url)+'" target="_blank" rel="noopener">Track</a>':'')+'</span>':'')+'</td></tr>';}).join('')+'</table>':'<p class="shop-note">You have not placed any orders yet.</p>';
-   h+='<h3 class="shop-sec-h">Saved items</h3>';
-   var sv=(cust.wishlist||[]).map(byId).filter(Boolean);
-   h+=sv.length?'<table>'+sv.map(function(i){return '<tr><td>'+esc(i.name)+'</td><td class="n">'+inr(i.price)+'</td><td>'+(i.available?'<button class="btn btn-dark" type="button" data-sadd="'+esc(i.id)+'">Add to order</button>':'<span class="shop-note">Out of stock</span>')+'</td><td><button class="shop-link" type="button" data-srm="'+esc(i.id)+'">Remove</button></td></tr>';}).join('')+'</table>':'<p class="shop-note">Tap Save for later on any product to keep it here.</p>';
-   h+='<h3 class="shop-sec-h">My details</h3><div class="shop-form" id="acctForm" style="margin-top:0;"></div><p class="shop-err" id="acctErr"></p><button class="btn btn-primary" type="button" id="acctSave">Save my details</button>';
-   h+='<p style="margin-top:22px;"><button class="btn btn-outline" type="button" id="acctOut">Sign out</button> <button class="shop-link" type="button" id="acctDel">Delete my account</button></p>';
-   $('acctBody').innerHTML=h;
-   var f=$('acctForm');f.innerHTML='<label>Your name *<input id="xName" maxlength="80" value="'+esc(cust.name)+'"></label><label>Mobile number *<input id="xPhone" maxlength="15" value="'+esc(cust.phone)+'"></label><label>Company<input id="xCompany" maxlength="100" value="'+esc(cust.company)+'"></label><label>GST number<input id="xGst" maxlength="15" value="'+esc(cust.gstin)+'"></label><label class="full">Address<textarea id="xAddr" rows="2" maxlength="300">'+esc(cust.address)+'</textarea></label><label>PIN code<input id="xPin" maxlength="6" value="'+esc(cust.pincode)+'"></label>';
-   $('acctSave').onclick=function(){ap('/shop/auth/profile',{name:$('xName').value,phone:$('xPhone').value,company:$('xCompany').value,gstin:$('xGst').value,address:$('xAddr').value,pincode:$('xPin').value}).then(function(x){cust=x.customer;$('acctErr').textContent='';notice('Your details are saved.');renderBar();}).catch(function(e){if(e.needLogin)authFail(e);else $('acctErr').textContent=e.message;});};
-   $('acctOut').onclick=function(){ap('/shop/auth/logout').catch(function(){});saveTok('');cust=null;sec.style.display='none';renderBar();notice('You are signed out.');};
-   $('acctDel').onclick=function(){confirmBox('Delete your account?','This removes your saved details and saved items. We keep order and invoice records that the law requires us to keep.','Delete my account',function(){ap('/shop/auth/delete').then(function(){saveTok('');cust=null;sec.style.display='none';renderBar();notice('Your account has been deleted.');}).catch(authFail);});};
-   $('acctBody').querySelectorAll('[data-sadd]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-sadd');cart[id]=Math.min(10000,(cart[id]||0)+1);save();renderCart();notice('Added to your order.');};});
-   $('acctBody').querySelectorAll('[data-srm]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-srm');var w=(cust.wishlist||[]).filter(function(x){return x!==id;});ap('/shop/auth/wishlist',{ids:w}).then(function(x){cust.wishlist=x.wishlist;openAcct();renderGrid();}).catch(authFail);};});
-  }).catch(authFail);
- }
- $('authX').onclick=closeAuth;
+ var ACCT_TAB='orders',acctData=null;
+function fd(s){var d=new Date(s);return isNaN(d.getTime())?String(s||'').slice(0,10):d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function initials(){var n=String((cust&&(cust.name||cust.email))||'?').trim().split(/\s+/);var a=(n[0]||'?').charAt(0);var b=n.length>1?n[n.length-1].charAt(0):'';return (a+b).toUpperCase();}
+function setView(v){var a=(v==='account');document.body.classList.toggle('in-acct',a);$('acctSec').style.display=a?'':'none';$('shop').style.display=a?'none':'';if(!a)renderCart();}
+function goShop(){setView('shop');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}window.scrollTo(0,0);}
+function openAcct(tab){
+if(!cust){openAuth(function(){openAcct(tab);});return;}
+ACCT_TAB=tab||ACCT_TAB||'orders';setView('account');
+try{history.replaceState(null,'','#account/'+ACCT_TAB);}catch(e){}
+window.scrollTo(0,0);
+$('acctMain').innerHTML='<p class="shop-note">Loading your account...</p>';$('acctSide').innerHTML='';
+ap('/shop/auth/me').then(function(r){cust=r.customer;acctData=r;renderBar();renderAcct();}).catch(authFail);
+}
+function stepsFor(o){
+var del=o.fulfilment==='delivery',own=o.fulfilment==='own_courier';
+var labels=['Order placed','Payment confirmed','Being prepared',del?'On the way':(own?'Ready for your courier':'Ready for collection'),del?'Delivered':(own?'Handed over':'Collected')];
+var idx={awaiting_payment:0,payment_to_verify:0,paid:1,converted:2,ready:del?2:3,shipped:3,completed:4}[o.status];
+return {labels:labels,idx:idx==null?0:idx,del:del,own:own};
+}
+function noteFor(o,s){
+var m={awaiting_payment:'Payment pending. Pay by UPI and enter your payment reference to confirm this order.',payment_to_verify:'We have your payment reference and are checking it. Payments are checked during our working hours.',paid:'Payment confirmed. We are getting your order ready.',converted:'Your order is being prepared.',shipped:'Your parcel is on the way.',completed:s.del?'Delivered. Thank you for ordering with Castle Packaging.':'Completed. Thank you for ordering with Castle Packaging.',cancelled:'This order was cancelled.'};
+if(o.status==='ready')return s.del?'Packed. We will email you the tracking number when it is dispatched.':(s.own?'Your order is ready for your courier or transport to collect.':'Your order is ready. You can collect it from our factory.');
+return m[o.status]||'';
+}
+function orderCard(o){
+var s=stepsFor(o),cancelled=o.status==='cancelled';
+var h='<article class="ord"><div class="ord-h"><div><span class="l">Order</span><b>'+esc(o.orderNo)+'</b></div><div><span class="l">Placed</span>'+esc(fd(o.createdAt))+'</div><div><span class="l">Total</span><b>'+inr(o.total)+'</b></div><span class="shop-status '+(cancelled?'st-bad':(o.status==='completed'?'st-ok':''))+'">'+esc(STATUS[o.status]||o.status)+'</span></div><div class="ord-b"><ul class="ord-items">'+o.items.map(function(l){return '<li>'+esc(l.name)+' <span class="shop-note">&times; '+esc(l.qty)+'</span></li>';}).join('')+'</ul>';
+if(!cancelled)h+='<ol class="steps">'+s.labels.map(function(l,i){return '<li class="'+(i<=s.idx?'done':'')+(i===s.idx&&o.status!=='completed'?' cur':'')+'">'+esc(l)+'</li>';}).join('')+'</ol>';
+var n=noteFor(o,s);if(n)h+='<div class="ord-note">'+esc(n)+'</div>';
+if(o.tracking)h+='<div class="ord-track"><div><span class="l">Courier</span><b>'+esc(o.tracking.courier)+'</b></div><div><span class="l">Tracking number</span><b>'+esc(o.tracking.number)+'</b></div>'+(o.tracking.url?'<a class="btn btn-dark" href="'+esc(o.tracking.url)+'" target="_blank" rel="noopener">Track parcel</a>':'')+'</div>';
+return h+'</div></article>';
+}
+function renderAcct(){
+var orders=(acctData&&acctData.orders)||[];var sv=(cust.wishlist||[]).map(byId).filter(Boolean);
+var tabs=[['orders','My orders',orders.length],['saved','Saved items',sv.length],['profile','Profile and address','']];
+$('acctSide').innerHTML='<div class="acct-me"><span class="acct-av">'+esc(initials())+'</span><div><b>'+esc(cust.name||'My account')+'</b><span>'+esc(cust.email)+'</span></div></div><nav class="acct-nav">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(ACCT_TAB===t[0]?'on':'')+'">'+t[1]+(t[2]!==''?' <i>'+t[2]+'</i>':'')+'</button>';}).join('')+'<button type="button" data-out="1">Sign out</button></nav><button type="button" class="acct-back" data-back="1">&larr; Continue shopping</button>';
+var h='';
+if(ACCT_TAB==='orders'){h='<h2>My orders</h2>'+(orders.length?orders.map(orderCard).join(''):'<div class="empty"><h3>No orders yet</h3><p class="shop-note">When you place an order you can follow it here, from payment to delivery.</p><button class="btn btn-dark" type="button" data-back="1">Start shopping</button></div>');}
+else if(ACCT_TAB==='saved'){h='<h2>Saved items</h2>'+(sv.length?'<div class="sv-grid">'+sv.map(function(i){return '<div class="shop-card"><img src="'+esc(i.image||'logo-square.png')+'" alt="'+esc(i.name)+'" loading="lazy"><div class="b"><h3>'+esc(i.name)+'</h3><div class="shop-price">'+inr(i.price)+'</div><div class="shop-note">plus '+i.gstRate+'% GST</div><div class="shop-buy">'+(i.available?'<button class="btn btn-dark" type="button" data-sadd="'+esc(i.id)+'">Add to order</button>':'<span class="shop-note"><b>Out of stock</b></span>')+'</div><button class="shop-link" type="button" data-srm="'+esc(i.id)+'">Remove</button></div></div>';}).join('')+'</div>':'<div class="empty"><h3>Nothing saved yet</h3><p class="shop-note">Choose Save for later on any product to keep it here.</p><button class="btn btn-dark" type="button" data-back="1">Browse the shop</button></div>');}
+else{h='<h2>Profile and address</h2><div class="shop-panel" style="max-width:none;margin:0 0 18px;"><p class="shop-note" style="margin-top:0;">These details are filled in for you at checkout.</p><div class="shop-form" style="margin-top:0;"><label>Your name *<input id="xName" maxlength="80" value="'+esc(cust.name)+'"></label><label>Mobile number *<input id="xPhone" maxlength="15" value="'+esc(cust.phone)+'"></label><label>Email<input value="'+esc(cust.email)+'" readonly></label><label>Company<input id="xCompany" maxlength="100" value="'+esc(cust.company)+'"></label><label class="full">GST number (for a GST invoice)<input id="xGst" maxlength="15" value="'+esc(cust.gstin)+'"></label><label class="full">Address<textarea id="xAddr" rows="2" maxlength="300">'+esc(cust.address)+'</textarea></label><label>PIN code<input id="xPin" maxlength="6" inputmode="numeric" value="'+esc(cust.pincode)+'"></label></div><p class="shop-err" id="xErr"></p><button class="btn btn-primary" type="button" id="xSave">Save my details</button></div><div class="shop-panel" style="max-width:none;margin:0;"><h3 style="margin:0 0 6px;">Delete my account</h3><p class="shop-note">This removes your saved details and saved items. We keep order and invoice records that the law requires us to keep.</p><button class="btn btn-outline" type="button" id="xDel">Delete my account</button></div>';}
+$('acctMain').innerHTML=h;wireAcct();
+}
+function wireAcct(){
+var root=$('acctSec');
+root.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){ACCT_TAB=b.getAttribute('data-tab');try{history.replaceState(null,'','#account/'+ACCT_TAB);}catch(e){}renderAcct();window.scrollTo(0,0);};});
+root.querySelectorAll('[data-back]').forEach(function(b){b.onclick=goShop;});
+root.querySelectorAll('[data-out]').forEach(function(b){b.onclick=doSignOut;});
+root.querySelectorAll('[data-sadd]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-sadd');cart[id]=Math.min(10000,(cart[id]||0)+1);save();renderCart();notice('Added to your order.');};});
+root.querySelectorAll('[data-srm]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-srm');var w=(cust.wishlist||[]).filter(function(x){return x!==id;});ap('/shop/auth/wishlist',{ids:w}).then(function(x){cust.wishlist=x.wishlist;renderAcct();renderGrid();}).catch(authFail);};});
+var sv=$('xSave');if(sv)sv.onclick=function(){sv.disabled=true;ap('/shop/auth/profile',{name:$('xName').value,phone:$('xPhone').value,company:$('xCompany').value,gstin:$('xGst').value,address:$('xAddr').value,pincode:$('xPin').value}).then(function(r){cust=r.customer;renderBar();renderAcct();notice('Your details have been saved.');}).catch(function(e){$('xErr').textContent=e.message;sv.disabled=false;});};
+var dl=$('xDel');if(dl)dl.onclick=function(){confirmBox('Delete your account?','This removes your saved details and saved items. We keep order and invoice records that the law requires us to keep.','Delete my account',function(){ap('/shop/auth/delete').then(function(){saveTok('');cust=null;acctData=null;goShop();renderBar();notice('Your account has been deleted.');}).catch(authFail);});};
+}
+function doSignOut(){ap('/shop/auth/logout').catch(function(){}).then(function(){saveTok('');cust=null;acctData=null;goShop();renderBar();notice('You are signed out.');});}
+function cartLines(){return Object.keys(cart).length;}
+function updCnt(){var e=$('barCnt');if(e)e.textContent=cartLines();}
+$('authX').onclick=closeAuth;
  $('authOv').addEventListener('click',function(e){if(e.target===$('authOv'))closeAuth();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAuth();});
- function restore(){if(!tok)return;ap('/shop/auth/me').then(function(r){cust=r.customer;renderBar();}).catch(function(e){if(e&&e.needLogin)saveTok('');});}
+ function hashOpen(){var h=location.hash||'';if(h.indexOf('#account')===0)openAcct(h.split('/')[1]||'orders');}
+function restore(){if(!tok){hashOpen();return;}ap('/shop/auth/me').then(function(r){cust=r.customer;renderBar();hashOpen();}).catch(function(e){if(e&&e.needLogin)saveTok('');hashOpen();});}
  function boot(){load();loadTok();renderBar();restore();
- fetch(api()+'/shop/catalog').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});}).then(function(j){items=j.items||[];renderGrid();renderCart();}).catch(function(){grid.innerHTML='<p>The shop could not be loaded. Please <a href="quote.html">send us a request</a>.</p>';});}
+ fetch(api()+'/shop/catalog').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});}).then(function(j){items=j.items||[];renderGrid();renderCart();if(document.body.classList.contains('in-acct')&&acctData&&cust)renderAcct();}).catch(function(){grid.innerHTML='<p>The shop could not be loaded. Please <a href="quote.html">send us a request</a>.</p>';});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
 
-<section class="alt">
+<section class="alt howit">
   <div class="container">
     <div class="sec-head"><span class="tag">How it works</span><h2 data-cms-rich="pages.shop.fourSimpleSteps">Four simple steps</h2></div>
     <div class="grid grid-2" style="max-width:900px;">
@@ -330,7 +419,7 @@
   </div>
 </section>
 
-<section>
+<section class="ctasec">
   <div class="cta-band cta-warm">
     <h2 data-cms-rich="pages.shop.needASize">Need a size that is not listed?</h2>
     <p data-cms-rich="pages.shop.weMakePaper">We make paper bags and covers to your size. Tell us what you need and we will reply with price and lead time.</p>
