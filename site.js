@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (el) return el;
       css();
       el = document.createElement('div'); el.className = 'hd-shop';
-      el.innerHTML = '<div class="hd-acct"><button type="button" class="hd-btn" id="hdAcct" aria-label="My account" aria-haspopup="true"></button><div class="hd-dd" id="hdDd"></div></div><a class="hd-btn" href="shop.html#cart" aria-label="Your order" id="hdCart">' + BAG + '<span class="hd-cnt" id="hdCnt" style="display:none"></span></a>';
+      el.innerHTML = '<div class="hd-acct"><button type="button" class="hd-btn" id="hdAcct" aria-label="My account" aria-haspopup="true"></button><div class="hd-dd" id="hdDd"></div></div><a class="hd-btn" href="shop.html#cart" aria-label="Your cart" id="hdCart">' + BAG + '<span class="hd-cnt" id="hdCnt" style="display:none"></span></a>';
       wrap.insertBefore(el, wrap.querySelector('.btn-wa') || null);
       el.querySelector('#hdAcct').addEventListener('click', function (e) {
         e.stopPropagation();
