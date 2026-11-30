@@ -266,3 +266,11 @@ data-pages.json can have a top-level _styles = { page: { key: { size: sm|lg|xl, 
 - Rich text may contain <img src="uploads/..."> (class cms-img) inserted with Insert photo; only uploads/ paths survive cleanRich and the server cleanHtml.
 - In edit mode cms-editor.js shows uploads/ photos through raw.githubusercontent.com (previewBase from the ERP) because the site only serves a new file after it redeploys. Current versions: cms-editor.js?v=4.
 - To make a new page photo editable: add data-cms-img and the matching I(key, label) entry in the ERP server FIELDS.
+
+## Shop Now page (shop.html)
+
+- The page is called **Shop Now**. Its intro and "how it works" text is editable in the ERP (data-cms-rich, pages.shop.*). The product grid, cart, checkout and UPI steps are built by JavaScript inside shop.html and must NOT carry data-cms markers.
+- The catalogue comes from the API: `GET <apiBaseUrl>/shop/catalog` (apiBaseUrl from chat-config.js, read at DOMContentLoaded because chat-config.js loads after the page script). Orders go to `POST /shop/order`, then the UPI reference to `POST /shop/pay`. The cart lives in localStorage (`cpCart`). The QR is drawn in the browser by qrcodejs from the upi:// link.
+- Prices are shown here only (an owner-approved exception to the no-prices rule); stock is shown only as available / out of stock, never as a quantity. Do not mention print specifications on this page.
+- The page stays hidden (data-pages.json hidden.shop = true) until the Owner shows it in Page control and publishes. Online ordering is a separate switch (Web Orders -> settings), so the page can be live while ordering is still refused.
+- Before go-live: update terms.html (it still says online checkout is not available), confirm shop.html is in sitemap.xml, add a Shop Now link to the navigation if wanted, and point chat-config.js at the production API on main only.
