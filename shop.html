@@ -122,6 +122,15 @@
 .stp input,.shop-buy .stp input{width:44px;height:36px;border:0;border-left:1px solid #ddd;border-right:1px solid #ddd;border-radius:0;text-align:center;font:inherit;padding:0}
 .ci-head,.ci-row{grid-template-columns:minmax(0,1fr) 112px 56px 118px 34px}
 .ci-row .n .shop-note{white-space:nowrap}
+.shop-grid{align-items:stretch}
+.shop-card .b{padding:14px 14px 12px}
+.shop-card h3{min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shop-card .d{-webkit-line-clamp:2;min-height:2.8em}
+.shop-buy{gap:8px;flex-wrap:nowrap}
+.shop-buy .btn{flex:1;min-width:0;padding:10px 6px;white-space:nowrap;text-align:center;justify-content:center;font-size:12.5px}
+.shop-link{align-self:flex-start}
+@media(max-width:640px){.shop-buy{flex-wrap:wrap}.shop-buy .btn{flex:1 1 100%}}
+
 .ci-name{display:flex;gap:10px;align-items:flex-start}
 .ci-img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,.1);background:#f3efe6;flex:none}
 .ci-lnk{display:block;font-weight:700;color:inherit;text-decoration:none;margin-bottom:2px}
@@ -275,10 +284,10 @@ body.in-acct #acctSec{padding-top:36px}
   </div>
 </section>
 <div class="cart-back" id="cartBack"></div>
-<section id="cartSec" style="display:none" aria-label="Your order"><button type="button" class="cart-x" id="cartX" aria-label="Close">&times;</button><div class="cart-in">
+<section id="cartSec" style="display:none" aria-label="Your cart"><button type="button" class="cart-x" id="cartX" aria-label="Close">&times;</button><div class="cart-in">
     <div class="shop-panel" id="stepCart">
-      <h2 style="margin-top:0;">Your order <span class="shop-note" id="cartCount"></span></h2>
-      <div id="cartEmpty" class="empty" style="display:none"><h3>Your order is empty</h3><p class="shop-note">Add items from the shop to start an order.</p><button class="btn btn-dark" type="button" id="cartShopBtn">Continue shopping</button></div>
+      <h2 style="margin-top:0;">Your cart <span class="shop-note" id="cartCount"></span></h2>
+      <div id="cartEmpty" class="empty" style="display:none"><h3>Your cart is empty</h3><p class="shop-note">Add items from the shop to start your order.</p><button class="btn btn-dark" type="button" id="cartShopBtn">Continue shopping</button></div>
       <div id="cartBody">
         <h3 class="co-h"><span>1</span>Items</h3>
         <div class="co-items" id="cartTable"></div>
@@ -359,9 +368,9 @@ function cardHtml(i,pre){
 var k=esc(key(i)),href='shop.html?p='+encodeURIComponent(key(i));
 var img=i.image?'<img src="'+esc(i.image)+'" alt="'+esc(i.name)+'" loading="lazy">':'<img alt="" src="logo-square.png">';
 var rib=(i.was>0?'<span class="rib">'+pctOff(i)+'% off</span>':'')+(i.available?'':'<span class="rib oos">Out of stock</span>');
-return '<div class="shop-card"><a class="shop-imgw" href="'+href+'" data-open="'+k+'">'+img+rib+'</a><div class="b"><h3><a href="'+href+'" data-open="'+k+'">'+esc(i.name)+'</a></h3><p class="d">'+esc(i.short)+'</p><div class="shop-price">'+inr(i.price)+(i.was?'<s>'+inr(i.was)+'</s>':'')+'</div><div class="shop-note">'+(i.unit?'per '+esc(i.unit)+' &middot; ':'')+'plus '+i.gstRate+'% GST</div>'+(i.available?'<div class="shop-buy">'+stp(pre+i.id,1)+'<button class="btn btn-dark" type="button" data-add="'+esc(i.id)+'" data-qin="'+pre+esc(i.id)+'">Add to order</button></div>':'<div class="shop-note"><b>Out of stock</b></div>')+'<button type="button" class="shop-link" data-wish="'+esc(i.id)+'">'+(isWish(i.id)?'Saved. Tap to remove':'Save for later')+'</button></div></div>';
+return '<div class="shop-card"><a class="shop-imgw" href="'+href+'" data-open="'+k+'">'+img+rib+'</a><div class="b"><h3><a href="'+href+'" data-open="'+k+'">'+esc(i.name)+'</a></h3><p class="d">'+esc(i.short)+'</p><div class="shop-price">'+inr(i.price)+(i.was?'<s>'+inr(i.was)+'</s>':'')+'</div><div class="shop-note">'+(i.unit?'per '+esc(i.unit)+' &middot; ':'')+'plus '+i.gstRate+'% GST</div>'+(i.available?'<div class="shop-buy">'+stp(pre+i.id,1)+'<button class="btn btn-dark" type="button" data-add="'+esc(i.id)+'" data-qin="'+pre+esc(i.id)+'">Add to cart</button></div>':'<div class="shop-note"><b>Out of stock</b></div>')+'<button type="button" class="shop-link" data-wish="'+esc(i.id)+'">'+(isWish(i.id)?'Saved. Tap to remove':'Save for later')+'</button></div></div>';
 }
-function addCart(id,q,buy){cart[id]=Math.min(10000,(cart[id]||0)+q);save();renderCart();if(buy)openCart();else toastAct('Added to your order.','View order',openCart);}
+function addCart(id,q,buy){cart[id]=Math.min(10000,(cart[id]||0)+q);save();renderCart();if(buy)openCart();else toastAct('Added to your cart.','View cart',openCart);}
 function toggleWish(id){if(!cust){openAuth(function(){toggleWish(id);});return;}var w=(cust.wishlist||[]).slice();var k=w.indexOf(id);if(k>=0)w.splice(k,1);else w.push(id);ap('/shop/auth/wishlist',{ids:w}).then(function(r){cust.wishlist=r.wishlist;renderGrid();if(curProd)renderProduct(curProd);}).catch(authFail);}
 function wireCards(root){
 root.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var el=$(b.getAttribute('data-qin'));var q=Math.floor(Number(el&&el.value));if(!(q>=1))q=1;addCart(b.getAttribute('data-add'),q,false);});});
@@ -393,7 +402,7 @@ h+='<div class="pg"><div class="pg-gal"><div class="pg-main" id="pgMain"><img id
 h+='<div class="pg-info"><h1>'+esc(it.name)+'</h1><div class="pg-badges"><span class="pg-bdg'+(it.available?'':' no')+'">'+(it.available?'In stock':'Out of stock')+'</span>'+(off?'<span class="pg-bdg off">Save '+off+'%</span>':'')+'</div>';
 h+='<div class="pg-price"><b>'+inr(it.price)+'</b>'+(it.was?'<s>'+inr(it.was)+'</s>':'')+(it.unit?'<span>per '+esc(it.unit)+'</span>':'')+'</div><div class="shop-note">plus '+it.gstRate+'% GST &middot; '+inr(incl)+' per '+esc(it.unit||'unit')+' including GST</div>';
 if(it.short)h+='<p class="pg-short">'+esc(it.short)+'</p>';
-h+=it.available?'<div class="pg-buy">'+stp('pq_'+it.id,1)+'<button class="btn btn-dark" type="button" data-add="'+esc(it.id)+'" data-qin="pq_'+esc(it.id)+'">Add to order</button><button class="btn btn-primary" type="button" id="pgBuy">Buy now</button></div>':'<p class="shop-note"><b>This item is out of stock right now.</b> <a href="quote.html">Send us a request</a> and we will tell you when it is back.</p>';
+h+=it.available?'<div class="pg-buy">'+stp('pq_'+it.id,1)+'<button class="btn btn-dark" type="button" data-add="'+esc(it.id)+'" data-qin="pq_'+esc(it.id)+'">Add to cart</button><button class="btn btn-primary" type="button" id="pgBuy">Buy now</button></div>':'<p class="shop-note"><b>This item is out of stock right now.</b> <a href="quote.html">Send us a request</a> and we will tell you when it is back.</p>';
 h+='<button type="button" class="shop-link" data-wish="'+esc(it.id)+'">'+(isWish(it.id)?'Saved. Tap to remove':'Save for later')+'</button>';
 h+='<div class="pg-del"><b>Check delivery charge</b><div class="pg-delrow"><input id="pgPin" maxlength="6" inputmode="numeric" placeholder="PIN code"><button class="btn btn-outline" type="button" id="pgChk">Check</button></div><div class="shop-note" id="pgDelMsg">Or collect it from our factory, or use your own courier.</div></div>';
 h+='<ul class="pg-trust"><li>Pay securely by UPI</li><li>GST invoice available</li><li>Pickup, your own courier, or delivery by us</li></ul></div></div>';
@@ -560,7 +569,7 @@ var tabs=[['orders','My orders',orders.length],['saved','Saved items',sv.length]
 $('acctSide').innerHTML='<div class="acct-me"><span class="acct-av">'+esc(initials())+'</span><div><b>'+esc(cust.name||'My account')+'</b><span>'+esc(cust.email)+'</span></div></div><nav class="acct-nav">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(ACCT_TAB===t[0]?'on':'')+'">'+t[1]+(t[2]!==''?' <i>'+t[2]+'</i>':'')+'</button>';}).join('')+'<button type="button" data-out="1">Sign out</button></nav><button type="button" class="acct-back" data-back="1">&larr; Continue shopping</button>';
 var h='';
 if(ACCT_TAB==='orders'){h='<h2>My orders</h2>'+(orders.length?orders.map(orderCard).join(''):'<div class="empty"><h3>No orders yet</h3><p class="shop-note">When you place an order you can follow it here, from payment to delivery.</p><button class="btn btn-dark" type="button" data-back="1">Start shopping</button></div>');}
-else if(ACCT_TAB==='saved'){h='<h2>Saved items</h2>'+(sv.length?'<div class="sv-grid">'+sv.map(function(i){return '<div class="shop-card"><img src="'+esc(i.image||'logo-square.png')+'" alt="'+esc(i.name)+'" loading="lazy"><div class="b"><h3>'+esc(i.name)+'</h3><div class="shop-price">'+inr(i.price)+'</div><div class="shop-note">plus '+i.gstRate+'% GST</div><div class="shop-buy">'+(i.available?'<button class="btn btn-dark" type="button" data-sadd="'+esc(i.id)+'">Add to order</button>':'<span class="shop-note"><b>Out of stock</b></span>')+'</div><button class="shop-link" type="button" data-srm="'+esc(i.id)+'">Remove</button></div></div>';}).join('')+'</div>':'<div class="empty"><h3>Nothing saved yet</h3><p class="shop-note">Choose Save for later on any product to keep it here.</p><button class="btn btn-dark" type="button" data-back="1">Browse the shop</button></div>');}
+else if(ACCT_TAB==='saved'){h='<h2>Saved items</h2>'+(sv.length?'<div class="sv-grid">'+sv.map(function(i){return '<div class="shop-card"><img src="'+esc(i.image||'logo-square.png')+'" alt="'+esc(i.name)+'" loading="lazy"><div class="b"><h3>'+esc(i.name)+'</h3><div class="shop-price">'+inr(i.price)+'</div><div class="shop-note">plus '+i.gstRate+'% GST</div><div class="shop-buy">'+(i.available?'<button class="btn btn-dark" type="button" data-sadd="'+esc(i.id)+'">Add to cart</button>':'<span class="shop-note"><b>Out of stock</b></span>')+'</div><button class="shop-link" type="button" data-srm="'+esc(i.id)+'">Remove</button></div></div>';}).join('')+'</div>':'<div class="empty"><h3>Nothing saved yet</h3><p class="shop-note">Choose Save for later on any product to keep it here.</p><button class="btn btn-dark" type="button" data-back="1">Browse the shop</button></div>');}
 else{h='<h2>Profile and address</h2><div class="shop-panel" style="max-width:none;margin:0 0 18px;"><p class="shop-note" style="margin-top:0;">These details are filled in for you at checkout.</p><div class="shop-form" style="margin-top:0;"><label>Your name *<input id="xName" maxlength="80" value="'+esc(cust.name)+'"></label><label>Mobile number *<input id="xPhone" maxlength="15" value="'+esc(cust.phone)+'"></label><label>Email<input value="'+esc(cust.email)+'" readonly></label><label>Company<input id="xCompany" maxlength="100" value="'+esc(cust.company)+'"></label><label class="full">GST number (for a GST invoice)<input id="xGst" maxlength="15" value="'+esc(cust.gstin)+'"></label><label class="full">Address<textarea id="xAddr" rows="2" maxlength="300">'+esc(cust.address)+'</textarea></label><label>PIN code<input id="xPin" maxlength="6" inputmode="numeric" value="'+esc(cust.pincode)+'"></label></div><p class="shop-err" id="xErr"></p><button class="btn btn-primary" type="button" id="xSave">Save my details</button></div><div class="shop-panel" style="max-width:none;margin:0;"><h3 style="margin:0 0 6px;">Delete my account</h3><p class="shop-note">This removes your saved details and saved items. We keep order and invoice records that the law requires us to keep.</p><button class="btn btn-outline" type="button" id="xDel">Delete my account</button></div>';}
 $('acctMain').innerHTML=h;wireAcct();
 }
@@ -569,7 +578,7 @@ var root=$('acctSec');
 root.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){ACCT_TAB=b.getAttribute('data-tab');try{history.replaceState(null,'','#account/'+ACCT_TAB);}catch(e){}renderAcct();window.scrollTo(0,0);};});
 root.querySelectorAll('[data-back]').forEach(function(b){b.onclick=goShop;});
 root.querySelectorAll('[data-out]').forEach(function(b){b.onclick=doSignOut;});
-root.querySelectorAll('[data-sadd]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-sadd');cart[id]=Math.min(10000,(cart[id]||0)+1);save();renderCart();notice('Added to your order.');};});
+root.querySelectorAll('[data-sadd]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-sadd');cart[id]=Math.min(10000,(cart[id]||0)+1);save();renderCart();notice('Added to your cart.');};});
 root.querySelectorAll('[data-srm]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-srm');var w=(cust.wishlist||[]).filter(function(x){return x!==id;});ap('/shop/auth/wishlist',{ids:w}).then(function(x){cust.wishlist=x.wishlist;renderAcct();renderGrid();}).catch(authFail);};});
 var sv=$('xSave');if(sv)sv.onclick=function(){sv.disabled=true;ap('/shop/auth/profile',{name:$('xName').value,phone:$('xPhone').value,company:$('xCompany').value,gstin:$('xGst').value,address:$('xAddr').value,pincode:$('xPin').value}).then(function(r){cust=r.customer;renderBar();renderAcct();notice('Your details have been saved.');}).catch(function(e){$('xErr').textContent=e.message;sv.disabled=false;});};
 var dl=$('xDel');if(dl)dl.onclick=function(){confirmBox('Delete your account?','This removes your saved details and saved items. We keep order and invoice records that the law requires us to keep.','Delete my account',function(){ap('/shop/auth/delete').then(function(){saveTok('');cust=null;acctData=null;goShop();renderBar();notice('Your account has been deleted.');}).catch(authFail);});};
