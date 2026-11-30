@@ -68,6 +68,55 @@
   </div>
 </div></section>
 
+<section class="home-shop" id="homeShop" style="display:none"><div class="wrap">
+  <div class="sec-head"><span class="tag">Shop now</span><h2 data-cms-rich="pages.home.shopHead">Ready-stock paper bags, ready to order.</h2><p data-cms-rich="pages.home.shopIntro">Order online, pay by UPI, and collect it or have it delivered.</p></div>
+  <div class="hs-grid" id="hsGrid"></div>
+  <div class="hs-more"><a class="btn btn-dark" href="shop.html">Shop Now <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div>
+</div>
+<style>
+.home-shop{padding:56px 0 48px}
+.hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.hs-card{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.12);border-radius:12px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
+.hs-card:hover{box-shadow:0 10px 26px rgba(13,11,8,.12);transform:translateY(-2px)}
+.hs-img{display:block;height:200px;background:linear-gradient(135deg,#f3efe6,#e9e1cd);overflow:hidden}
+.hs-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hs-card:hover .hs-img img{transform:scale(1.04)}
+.hs-b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.hs-b h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hs-b p{margin:0;font-size:13.5px;color:var(--muted);min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hs-go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7a5a12}
+.hs-more{margin-top:26px;text-align:center}
+@media(max-width:640px){.hs-grid{grid-template-columns:1fr 1fr;gap:12px}.hs-img{height:140px}.hs-b{padding:10px}}
+</style>
+<script>
+(function(){
+var sec=document.getElementById('homeShop');if(!sec)return;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function render(items){
+  var list=items.filter(function(i){return i.available;}).slice(0,4);
+  if(!list.length)return;
+  document.getElementById('hsGrid').innerHTML=list.map(function(i){
+    var k=encodeURIComponent(i.slug||i.id);
+    return '<a class="hs-card" href="shop.html?p='+k+'"><span class="hs-img"><img src="'+esc(i.image||'logo-square.png')+'" alt="'+esc(i.name)+'" loading="lazy"></span><span class="hs-b"><h3>'+esc(i.name)+'</h3><p>'+esc(i.short)+'</p><span class="hs-go">View product &rarr;</span></span></a>';
+  }).join('');
+  sec.style.display='';
+}
+function start(){
+  var tries=0;
+  (function wait(){
+    if(document.querySelector('nav a[href="shop.html"]')){
+      var base=(window.CPChatConfig&&window.CPChatConfig.apiBaseUrl)||'';
+      if(!base)return;
+      fetch(base+'/shop/catalog').then(function(r){return r.json();}).then(function(j){render(j.items||[]);}).catch(function(){});
+    } else if(++tries<25){setTimeout(wait,400);}
+  })();
+}
+if(document.readyState==='complete')start();else window.addEventListener('load',start);
+})();
+</script>
+</section>
+
+
 <section class="alt" id="paper-bags"><div class="wrap">
   <div class="sec-head"><span class="tag">01 · Paper bag manufacturing</span><h2 data-cms-rich="pages.home.bagsHead">Paper bags and covers, made for your business.</h2><p data-cms-rich="pages.home.bagsIntro">Choose your own size, or pick from our ready sizes.</p></div>
   <div class="pb-grid">
