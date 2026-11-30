@@ -229,7 +229,7 @@
   .catch(function(e){$('payErr').textContent=e.message;btn.disabled=false;});
  });
  var tok='',cust=null,afterAuth=null;
- var STATUS={awaiting_payment:'Awaiting payment',payment_to_verify:'Checking your payment',paid:'Paid',converted:'Being prepared',ready:'Ready',completed:'Completed',cancelled:'Cancelled'};
+ var STATUS={awaiting_payment:'Awaiting payment',payment_to_verify:'Checking your payment',paid:'Paid',converted:'Being prepared',ready:'Ready',shipped:'On the way',completed:'Completed',cancelled:'Cancelled'};
  function loadTok(){try{tok=localStorage.getItem('cpTok')||'';}catch(e){tok='';}}
  function saveTok(t){tok=t||'';try{if(t)localStorage.setItem('cpTok',t);else localStorage.removeItem('cpTok');}catch(e){}}
  function ap(path,body){body=body||{};body.token=tok;return post(path,body);}
@@ -273,7 +273,7 @@
   ap('/shop/auth/me').then(function(r){
    cust=r.customer;var h='<h2 style="margin-top:0;">My account</h2><p>Signed in as <b>'+esc(cust.email)+'</b></p>';
    h+='<h3 class="shop-sec-h">My orders</h3>';
-   h+=(r.orders&&r.orders.length)?'<table>'+r.orders.map(function(o){return '<tr><td><b>'+esc(o.orderNo)+'</b><br><span class="shop-note">'+esc(String(o.createdAt).slice(0,10))+'</span></td><td>'+o.items.map(function(l){return esc(l.name)+' x '+esc(l.qty);}).join('<br>')+'</td><td class="n">'+inr(o.total)+'</td><td><span class="shop-status">'+esc(STATUS[o.status]||o.status)+'</span></td></tr>';}).join('')+'</table>':'<p class="shop-note">You have not placed any orders yet.</p>';
+   h+=(r.orders&&r.orders.length)?'<table>'+r.orders.map(function(o){return '<tr><td><b>'+esc(o.orderNo)+'</b><br><span class="shop-note">'+esc(String(o.createdAt).slice(0,10))+'</span></td><td>'+o.items.map(function(l){return esc(l.name)+' x '+esc(l.qty);}).join('<br>')+'</td><td class="n">'+inr(o.total)+'</td><td><span class="shop-status">'+esc(STATUS[o.status]||o.status)+'</span>'+(o.tracking?'<br><span class="shop-note">'+esc(o.tracking.courier)+' &middot; '+esc(o.tracking.number)+(o.tracking.url?' &middot; <a href="'+esc(o.tracking.url)+'" target="_blank" rel="noopener">Track</a>':'')+'</span>':'')+'</td></tr>';}).join('')+'</table>':'<p class="shop-note">You have not placed any orders yet.</p>';
    h+='<h3 class="shop-sec-h">Saved items</h3>';
    var sv=(cust.wishlist||[]).map(byId).filter(Boolean);
    h+=sv.length?'<table>'+sv.map(function(i){return '<tr><td>'+esc(i.name)+'</td><td class="n">'+inr(i.price)+'</td><td>'+(i.available?'<button class="btn btn-dark" type="button" data-sadd="'+esc(i.id)+'">Add to order</button>':'<span class="shop-note">Out of stock</span>')+'</td><td><button class="shop-link" type="button" data-srm="'+esc(i.id)+'">Remove</button></td></tr>';}).join('')+'</table>':'<p class="shop-note">Tap Save for later on any product to keep it here.</p>';
