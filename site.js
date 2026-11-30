@@ -66,3 +66,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+// Cart count badge on the Shop link in the top menu (reads the cart saved by shop.html). Defensive: never throws.
+(function () {
+  try {
+    var st = document.createElement('style');
+    st.textContent = '.cp-cart-badge{display:inline-block;min-width:18px;height:18px;line-height:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#a9791f;color:#fff;font-size:11px;font-weight:600;text-align:center;vertical-align:middle;box-sizing:border-box}';
+    document.head.appendChild(st);
+    function count() {
+      try { var c = JSON.parse(localStorage.getItem('cpCart') || '{}') || {}; return Object.keys(c).filter(function (k) { return c[k] > 0; }).length; } catch (e) { return 0; }
+    }
+    function paint() {
+      var n = count();
+      document.querySelectorAll('nav a[href="shop.html"]').forEach(function (a) {
+        var b = a.querySelector('.cp-cart-badge');
+        if (!n) { if (b) b.remove(); return; }
+        if (!b) { b = document.createElement('span'); b.className = 'cp-cart-badge'; a.appendChild(b); }
+        b.textContent = n;
+        a.setAttribute('aria-label', 'Shop, ' + n + ' in cart');
+      });
+    }
+    window.cpPaintCart = paint;
+    window.addEventListener('storage', paint);
+    window.addEventListener('load', paint);
+    var nav = document.querySelector('nav');
+    if (nav && window.MutationObserver) new MutationObserver(function () { paint(); }).observe(nav, { childList: true, subtree: true });
+    paint();
+  } catch (e) { /* ignore */ }
+})();
