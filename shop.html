@@ -114,8 +114,11 @@
         <div class="full"><b style="font-size:13px;">How will you receive the order?</b><br>
           <label style="flex-direction:row;gap:8px;align-items:center;margin-top:6px;"><input type="radio" name="ful" value="pickup" checked> I will collect it from Castle Packaging, Bengaluru</label>
           <label style="flex-direction:row;gap:8px;align-items:center;margin-top:6px;"><input type="radio" name="ful" value="own_courier"> My own courier or transport will collect it</label>
+          <label style="flex-direction:row;gap:8px;align-items:center;margin-top:6px;"><input type="radio" name="ful" value="delivery"> Deliver to my address by Castle Packaging (delivery charge added)</label>
         </div>
-        <label class="full" id="addrWrap" style="display:none">Address for your courier or transport *<textarea id="cAddress" rows="2" maxlength="300"></textarea></label>
+        <label class="full" id="addrWrap" style="display:none"><span id="addrLbl">Address *</span><textarea id="cAddress" rows="2" maxlength="300"></textarea></label>
+        <label id="pinWrap" style="display:none">PIN code *<input id="cPin" maxlength="6" inputmode="numeric" autocomplete="postal-code"></label>
+        <div id="delBox" class="full shop-note" style="display:none"></div>
         <label class="full">Note (optional)<textarea id="cNote" rows="2" maxlength="300"></textarea></label>
         <input class="shop-hp" id="cWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
@@ -170,16 +173,31 @@
   var rows='<tr><th>Item</th><th class="n">Price</th><th>Qty</th><th class="n">Amount</th><th></th></tr>';
   ids.forEach(function(id){var i=byId(id);rows+='<tr><td>'+esc(i.name)+'</td><td class="n">'+inr(i.price)+'</td><td><input class="q" type="number" min="1" max="10000" value="'+cart[id]+'" data-q="'+esc(id)+'"></td><td class="n">'+inr(i.price*cart[id])+'</td><td><button type="button" class="btn btn-outline" data-rm="'+esc(id)+'" aria-label="Remove">Remove</button></td></tr>';});
   $('cartTable').innerHTML=rows;
-  var t=totals();$('cartTotals').innerHTML='Subtotal '+inr(t.net)+' &middot; GST '+inr(t.gst)+' &middot; <b>Total '+inr(t.total)+'</b>';
+  renderTotals();if(fulVal()==='delivery')getQuote();
   $('cartTable').querySelectorAll('[data-q]').forEach(function(x){x.addEventListener('change',function(){var q=Math.floor(Number(x.value));if(q>=1){cart[x.getAttribute('data-q')]=Math.min(10000,q);}save();renderCart();});});
   $('cartTable').querySelectorAll('[data-rm]').forEach(function(x){x.addEventListener('click',function(){delete cart[x.getAttribute('data-rm')];save();renderCart();});});
  }
- document.querySelectorAll('input[name=ful]').forEach(function(r){r.addEventListener('change',function(){$('addrWrap').style.display=document.querySelector('input[name=ful]:checked').value==='own_courier'?'':'none';});});
+ var quote=null,qTimer=null;
+ function fulVal(){var c=document.querySelector('input[name=ful]:checked');return c?c.value:'pickup';}
+ function renderTotals(){var t=totals();var d=(fulVal()==='delivery'&&quote)?quote:null;var tot=t.total+(d?d.total:0);$('cartTotals').innerHTML='Subtotal '+inr(t.net)+' &middot; GST '+inr(t.gst)+(d?' &middot; Delivery '+inr(d.total)+' (incl. GST)':'')+' &middot; <b>Total '+inr(tot)+'</b>';}
+ function getQuote(){
+  clearTimeout(qTimer);quote=null;var box=$('delBox');var pin=$('cPin').value.replace(/\D/g,'');
+  if(!Object.keys(cart).length)return;
+  if(pin.length!==6){box.textContent='Enter your 6-digit PIN code to see the delivery charge.';renderTotals();return;}
+  box.textContent='Checking the delivery charge...';
+  qTimer=setTimeout(function(){
+   post('/shop/delivery-quote',{items:Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};}),pincode:pin}).then(function(q){quote=q;box.innerHTML='Delivery to PIN '+esc(pin)+' ('+esc(q.zone)+', about '+q.weightKg+' kg): <b>'+inr(q.net)+'</b> + '+q.gstRate+'% GST '+inr(q.gst);renderTotals();}).catch(function(e){quote=null;box.textContent=e.message;renderTotals();});
+  },300);
+ }
+ function applyFul(){var f=fulVal();$('addrWrap').style.display=f==='pickup'?'none':'';$('pinWrap').style.display=f==='delivery'?'':'none';$('delBox').style.display=f==='delivery'?'':'none';$('addrLbl').textContent=f==='delivery'?'Delivery address *':'Address for your courier or transport *';if(f==='delivery')getQuote();else{quote=null;renderTotals();}}
+ document.querySelectorAll('input[name=ful]').forEach(function(r){r.addEventListener('change',applyFul);});
+ $('cPin').addEventListener('input',getQuote);
  $('placeBtn').addEventListener('click',function(){
   $('shopErr').textContent='';var btn=$('placeBtn');
+  if(fulVal()==='delivery'&&!quote){$('shopErr').textContent='Please enter a valid PIN code to see the delivery charge before placing the order.';return;}
   var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
   btn.disabled=true;btn.textContent='Placing your order...';
-  post('/shop/order',{items:list,fulfilment:document.querySelector('input[name=ful]:checked').value,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:$('cAddress').value}})
+  post('/shop/order',{items:list,fulfilment:document.querySelector('input[name=ful]:checked').value,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:$('cAddress').value,pincode:$('cPin').value}})
   .then(function(r){order=r;cart={};save();$('stepCart').style.display='none';$('stepPay').style.display='';
    $('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
    $('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
@@ -205,7 +223,7 @@
       <div class="card"><h3 data-cms-rich="pages.shop.t1ChooseA" style="margin-top:0;">1. Choose a size</h3><p data-cms-rich="pages.shop.pickThePaper">Pick the items you need and add them to your order.</p></div>
       <div class="card"><h3 data-cms-rich="pages.shop.t2SendA" style="margin-top:0;">2. Enter your details</h3><p data-cms-rich="pages.shop.tellUsThe">Enter your details and choose how you will receive the order. GST is added at checkout.</p></div>
       <div class="card"><h3 data-cms-rich="pages.shop.t3PayThe" style="margin-top:0;">3. Pay by UPI</h3><p data-cms-rich="pages.shop.workStartsAfter">Pay by UPI app or QR code and enter the UPI reference. We check the payment and confirm your order.</p></div>
-      <div class="card"><h3 data-cms-rich="pages.shop.t4CollectOr" style="margin-top:0;">4. Collect your order</h3><p data-cms-rich="pages.shop.deliveryIsHandled">Collect it from us, or send your own courier or transport. We pack your order and keep it ready.</p></div>
+      <div class="card"><h3 data-cms-rich="pages.shop.t4CollectOr" style="margin-top:0;">4. Collect your order</h3><p data-cms-rich="pages.shop.deliveryIsHandled">Collect it from us, send your own courier or transport, or choose delivery by us (a delivery charge is added by PIN code and weight). We pack your order and keep it ready.</p></div>
     </div>
   </div>
 </section>
