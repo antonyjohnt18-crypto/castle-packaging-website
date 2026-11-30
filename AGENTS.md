@@ -276,3 +276,14 @@ data-pages.json can have a top-level _styles = { page: { key: { size: sm|lg|xl, 
 - Prices are shown here only (an owner-approved exception to the no-prices rule); stock is shown only as available / out of stock, never as a quantity. Do not mention print specifications on this page.
 - The page stays hidden (data-pages.json hidden.shop = true) until the Owner shows it in Page control and publishes. Online ordering is a separate switch (Web Orders -> settings), so the page can be live while ordering is still refused.
 - Before go-live: update terms.html (it still says online checkout is not available), confirm shop.html is in sitemap.xml, add a Shop Now link to the navigation if wanted, and point chat-config.js at the production API on main only.
+
+## Online shop go-live checklist (website main)
+
+The shop (shop.html) was built and tested on the sandbox only. Do NOT merge sandbox into main for the shop until the owner approves and the Main ERP and Main API are ready. The full list of what to add and check is in the ERP repo AGENTS.md, section "Online shop go-live checklist". On the website side check:
+
+1. shop.html reads the API address from chat-config.js: it must point to the Main API on production, not the sandbox API.
+2. The Shop Now page is published (data-pages.json hidden has no "shop") only when products, prices, photos, weights, real UPI details and delivery rates are live in the Main ERP.
+3. The Terms page must no longer say online checkout is unavailable; Terms, Payment, Pickup/Delivery, Cancellation, Privacy and Contact pages are published and reviewed.
+4. Emails to customers come from the castlepkg.com mailbox (SMTP set on the Main API).
+5. Content rules still apply to all shop text: no stock quantities, no machine details, no prices outside the shop page, no list of what cannot be printed.
+6. Test the full flow on www.castlepkg.com with one real order before announcing, then remove test orders and test accounts.
