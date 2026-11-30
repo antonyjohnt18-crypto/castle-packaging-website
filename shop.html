@@ -343,7 +343,7 @@ function closeAuth(){$('authOv').style.display='none';}
  function confirmBox(title,msg,okLabel,cb){dlg('<h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p><div class="row"><button class="btn btn-primary" type="button" id="cYes">'+esc(okLabel)+'</button><button class="btn btn-outline" type="button" id="cNo">Cancel</button></div>');$('cYes').onclick=function(){closeAuth();cb();};$('cNo').onclick=closeAuth;}
  var ACCT_TAB='orders',acctData=null;
 function fd(s){var d=new Date(s);return isNaN(d.getTime())?String(s||'').slice(0,10):d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
-function initials(){var n=String((cust&&(cust.name||cust.email))||'?').trim().split(/\s+/);var a=(n[0]||'?').charAt(0);var b=n.length>1?n[n.length-1].charAt(0):'';return (a+b).toUpperCase();}
+function initials(){var n=String((cust&&(cust.name||cust.email))||'?').trim().split(/\s+/).filter(function(w){return /^[A-Za-z]/.test(w);});var a=(n[0]||'?').charAt(0);var b=n.length>1?n[1].charAt(0):'';return (a+b).toUpperCase();}
 function setView(v){var a=(v==='account');document.body.classList.toggle('in-acct',a);$('acctSec').style.display=a?'':'none';$('shop').style.display=a?'none':'';if(!a)renderCart();}
 function goShop(){setView('shop');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}window.scrollTo(0,0);}
 function openAcct(tab){
