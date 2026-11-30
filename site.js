@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var b = a.querySelector('.cp-cart-badge');
         if (!n) { if (b) b.remove(); return; }
         if (!b) { b = document.createElement('span'); b.className = 'cp-cart-badge'; a.appendChild(b); }
-        b.textContent = n;
+        if (b.textContent !== String(n)) b.textContent = n;
         a.setAttribute('aria-label', 'Shop, ' + n + ' in cart');
       });
     }
