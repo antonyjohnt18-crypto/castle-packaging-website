@@ -5,6 +5,8 @@ A README for coding agents working on this repository. For broader company/produ
 ## What this is
 
 The public marketing site for Castle Packaging (paper bag manufacturer and custom digital printing studio, Bengaluru). Plain HTML/CSS/JS, no build step. It is **not** a PWA any more: `sw.js` is only a clean-up script that unregisters an old broken service worker from earlier visitors' browsers, and `site.js` registers nothing. Pages: `index.html` (Home), `products.html`, `digital-printing.html` (Digital Printing), `for-bag-makers.html` (printing for jute/cloth/paper bag makers, with its own short enquiry form), `quote.html` (Get a Quote — one form for all enquiries), `about.html`, `faq.html`, `news.html`, `contact.html`, `privacy.html`, `terms.html` (Terms & Order Policy), `thank-you.html`. `custom-order.html` and `printing-service.html` are now tiny redirect pages (to `quote.html` and `digital-printing.html`) kept only so old links keep working.
+- Delivery by us: shop.html has a third radio (value `delivery`) with a PIN code field (#cPin). The charge comes only from `POST /shop/delivery-quote` (server calculates from weight and PIN code; never compute it in the browser) and is shown in #delBox and in the cart totals. Placing the order is blocked until a quote exists. Orders send customer.pincode.
+
 
 **Status (Nov 2026): the redesign described below is live on `sandbox` only and is NOT yet on production (`main`).** It was approved in design (home page mockup "Option A") but is still being fine-tuned by the owner.
 
