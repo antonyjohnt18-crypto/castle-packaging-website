@@ -59,13 +59,6 @@
   </div>
 </header>
 
-<div class="breadcrumb-hero">
-  <div class="container">
-    <h1 data-cms-rich="pages.shop.shopReadyStock">Shop Now</h1>
-    <p data-cms-rich="pages.shop.pickAReady">Choose your items, pay by UPI, and collect from our factory, use your own courier, or have us deliver.</p>
-  </div>
-</div>
-
 <style>
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .shop-card{border:1px solid rgba(0,0,0,.12);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
@@ -123,6 +116,23 @@
 #placeBtn,#paidBtn{margin-top:14px;width:100%;justify-content:center}
 @media(max-width:640px){.shop-grid{grid-template-columns:1fr 1fr;gap:12px}.shop-card img{height:140px}.shop-card .b{padding:10px}.shop-buy{flex-wrap:wrap}.shop-buy input{width:100%}.shop-bar{font-size:13px}.shop-panel{padding:14px}}
 @media(max-width:400px){.shop-grid{grid-template-columns:1fr}}
+#shop{padding-top:34px}
+.shop-top h1{font-size:34px;margin:0 0 6px}
+.shop-top p{margin:0 0 14px;color:var(--muted)}
+#cartSec{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:#fff;z-index:9998;overflow:auto;transform:translateX(105%);transition:transform .28s ease;box-shadow:-12px 0 40px rgba(13,11,8,.25)}
+#cartSec.open{transform:none}
+.cart-back{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(13,11,8,.55);z-index:9997;display:none}
+.cart-back.open{display:block}
+.cart-x{position:absolute;right:14px;top:8px;background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#555;z-index:2}
+.cart-in{padding:26px 24px 40px}
+#cartSec .shop-panel{border:0;box-shadow:none;padding:0;max-width:none}
+body.cart-open{overflow:hidden}
+.shop-tbtn{background:none;border:0;color:#e5c474;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+.how-strip{list-style:none;margin:0;padding:22px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid rgba(0,0,0,.1)}
+.how-strip li{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--muted)}
+.how-strip b{width:26px;height:26px;border-radius:50%;background:#0d0b08;color:#e5c474;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+@media(max-width:700px){.how-strip{grid-template-columns:1fr 1fr}#cartTable{font-size:13px}.cart-in{padding:22px 14px 36px}}
+
 .shop-bar{background:#fff;border-color:#e3dcc8;box-shadow:0 2px 10px rgba(13,11,8,.04)}
 .bar-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .bar-cart{background:#0d0b08;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
@@ -167,7 +177,7 @@
 .empty{text-align:center;background:#fff;border:1px dashed #cdbf98;border-radius:12px;padding:44px 20px}
 .empty h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 8px}
 .sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-body.in-acct .breadcrumb-hero,body.in-acct .howit,body.in-acct .ctasec,body.in-acct #cartSec{display:none!important}
+body.in-acct .howit,body.in-acct .ctasec{display:none!important}
 body.in-acct #acctSec{padding-top:36px}
 @media(max-width:820px){.acct{grid-template-columns:1fr}.acct-side{position:static}.acct-nav{display:flex;flex-wrap:wrap;gap:6px}.acct-nav button{width:auto}.steps li{font-size:10px}.bar-act{width:100%}}
 
@@ -175,16 +185,18 @@ body.in-acct #acctSec{padding-top:36px}
 </style>
 <section id="shop">
   <div class="container">
-    <div class="sec-head"><span class="tag">Online shop</span><h2 data-cms-rich="pages.shop.chooseASize">Choose your items</h2><p data-cms-rich="pages.shop.allSizesIn">Prices are before GST. GST is added at checkout.</p></div>
+    <div class="shop-top"><h1 data-cms-rich="pages.shop.shopReadyStock">Shop Now</h1><p data-cms-rich="pages.shop.allSizesIn">Choose your items and pay by UPI. Prices are before GST; GST is added at checkout.</p></div>
     <ul class="shop-trust"><li>Pay securely by UPI</li><li>GST invoice available</li><li>Pickup, your courier, or delivery by us</li><li>Order updates by email</li></ul>
-    <div class="shop-bar" id="acctBar"></div>
+    
     <div class="shop-grid" id="shopGrid"><p>Loading the shop&hellip;</p></div>
   </div>
 </section>
-<section class="alt" id="cartSec" style="display:none">
-  <div class="container">
+<div class="cart-back" id="cartBack"></div>
+<section id="cartSec" style="display:none" aria-label="Your order"><button type="button" class="cart-x" id="cartX" aria-label="Close">&times;</button><div class="cart-in">
     <div class="shop-panel" id="stepCart">
       <h2 style="margin-top:0;">Your order</h2>
+      <div id="cartEmpty" class="empty" style="display:none"><h3>Your order is empty</h3><p class="shop-note">Add items from the shop to start an order.</p><button class="btn btn-dark" type="button" id="cartShopBtn">Continue shopping</button></div>
+      <div id="cartBody">
       <table id="cartTable"></table>
       <p class="shop-total" id="cartTotals"></p>
       <div class="shop-form" id="shopForm">
@@ -205,9 +217,7 @@ body.in-acct #acctSec{padding-top:36px}
         <input class="shop-hp" id="cWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
       <p class="shop-err" id="shopErr"></p>
-      <button class="btn btn-primary" id="placeBtn" type="button">Place order and pay by UPI</button>
-    </div>
-    <div class="shop-panel" id="stepPay" style="display:none">
+      $1</div>$2 style="display:none">
       <h2 style="margin-top:0;">Pay by UPI</h2>
       <p>Order <b id="pOrderNo"></b>. Amount to pay: <b id="pAmount"></b></p>
       <p>Pay to <b id="pUpi"></b> (<span id="pPayee"></span>). On a phone, tap the button. On a computer, scan the QR code with any UPI app.</p>
@@ -247,14 +257,12 @@ body.in-acct #acctSec{padding-top:36px}
    return '<div class="shop-card">'+img+'<div class="b"><h3>'+esc(i.name)+'</h3><p class="d">'+esc(i.short)+'</p><div class="shop-price">'+inr(i.price)+(i.was?'<s>'+inr(i.was)+'</s>':'')+'</div><div class="shop-note">'+(i.unit?'per '+esc(i.unit)+' &middot; ':'')+'plus '+i.gstRate+'% GST</div>'+(i.available?'<div class="shop-buy"><input type="number" min="1" max="10000" value="1" aria-label="Quantity" id="q_'+esc(i.id)+'"><button class="btn btn-dark" type="button" data-add="'+esc(i.id)+'">Add to order</button></div>':'<div class="shop-note"><b>Out of stock</b></div>')+'<button type="button" class="shop-link" data-wish="'+esc(i.id)+'">'+(isWish(i.id)?'Saved. Tap to remove':'Save for later')+'</button></div></div>';
   }).join('');
   wireWish();
-  grid.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-add');var q=Math.floor(Number($('q_'+id).value));if(!(q>=1))q=1;cart[id]=Math.min(10000,(cart[id]||0)+q);save();renderCart();$('cartSec').scrollIntoView({behavior:'smooth'});});});
+  grid.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-add');var q=Math.floor(Number($('q_'+id).value));if(!(q>=1))q=1;cart[id]=Math.min(10000,(cart[id]||0)+q);save();renderCart();toastAct('Added to your order.','View order',openCart);});});
  }
  function totals(){var net=0,gst=0;Object.keys(cart).forEach(function(id){var i=byId(id);if(!i)return;var n=Math.round(i.price*cart[id]*100)/100;net+=n;gst+=Math.round(n*i.gstRate)/100;});return {net:net,gst:gst,total:net+gst};}
  function renderCart(){
   Object.keys(cart).forEach(function(id){if(!byId(id)||!(cart[id]>0))delete cart[id];});
-  var ids=Object.keys(cart);var sec=$('cartSec');
-  if(!ids.length){if($('stepCart').style.display!=='none')sec.style.display='none';return;}
-  sec.style.display='';
+  var ids=Object.keys(cart);var cb=$('cartBody'),ce=$('cartEmpty');if(cb)cb.style.display=ids.length?'':'none';if(ce)ce.style.display=ids.length?'none':'';if(!ids.length){$('cartTable').innerHTML='';$('cartTotals').innerHTML='';return;}
   var rows='<tr><th>Item</th><th class="n">Price</th><th>Qty</th><th class="n">Amount</th><th></th></tr>';
   ids.forEach(function(id){var i=byId(id);rows+='<tr><td>'+esc(i.name)+'</td><td class="n">'+inr(i.price)+'</td><td><input class="q" type="number" min="1" max="10000" value="'+cart[id]+'" data-q="'+esc(id)+'"></td><td class="n">'+inr(i.price*cart[id])+'</td><td><button type="button" class="btn btn-outline" data-rm="'+esc(id)+'" aria-label="Remove">Remove</button></td></tr>';});
   $('cartTable').innerHTML=rows;
@@ -287,7 +295,7 @@ body.in-acct #acctSec{padding-top:36px}
   .then(function(r){order=r;cart={};save();$('stepCart').style.display='none';$('stepPay').style.display='';
    $('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
    $('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
-   $('cartSec').scrollIntoView({behavior:'smooth'});})
+   $('cartSec').scrollTop=0;})
   .catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}$('shopErr').textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';});
  });
  $('paidBtn').addEventListener('click',function(){
@@ -307,18 +315,12 @@ body.in-acct #acctSec{padding-top:36px}
  function wireWish(){grid.querySelectorAll('[data-wish]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-wish');if(!cust){openAuth();return;}var w=(cust.wishlist||[]).slice();var k=w.indexOf(id);if(k>=0)w.splice(k,1);else w.push(id);ap('/shop/auth/wishlist',{ids:w}).then(function(r){cust.wishlist=r.wishlist;renderGrid();}).catch(authFail);});});}
  function fillForm(){if(!cust)return;function s(id,v){var el=$(id);if(el&&!el.value&&v)el.value=v;}s('cName',cust.name);s('cPhone',cust.phone);s('cCompany',cust.company);s('cGstin',cust.gstin);s('cAddress',cust.address);s('cPin',cust.pincode);$('cEmail').value=cust.email;}
  function renderBar(){
-var b=$('acctBar');
-var cartBtn='<button class="bar-cart" type="button" id="barCart">Cart <em id="barCnt">'+cartLines()+'</em></button>';
-if(!cust){b.innerHTML='<span class="bar-msg">Welcome. Sign in to order, save items and track your orders.</span><div class="bar-act"><button class="btn btn-outline" type="button" id="barIn">Sign in</button>'+cartBtn+'</div>';$('barIn').onclick=function(){openAuth();};}
-else{var fn=String(cust.name||cust.email).split(' ')[0];b.innerHTML='<span class="bar-msg">Hello, <b>'+esc(fn)+'</b></span><div class="bar-act"><div class="bar-menu"><button type="button" class="bar-me" id="barAcct" aria-haspopup="true"><span class="acct-av sm">'+esc(initials())+'</span>My account &#9662;</button><div class="bar-dd" id="barDd"><button type="button" data-go="orders">My orders</button><button type="button" data-go="saved">Saved items</button><button type="button" data-go="profile">Profile and address</button><button type="button" data-go="out">Sign out</button></div></div>'+cartBtn+'</div>';
-$('barAcct').onclick=function(e){e.stopPropagation();$('barDd').classList.toggle('open');};
-$('barDd').querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(){var g=x.getAttribute('data-go');$('barDd').classList.remove('open');if(g==='out')doSignOut();else openAcct(g);};});
-fillForm();}
-$('barCart').onclick=function(){if(!cartLines()){notice('Your cart is empty. Add an item to start an order.');return;}$('cartSec').scrollIntoView({behavior:'smooth'});};
+try{if(cust)localStorage.setItem('cpAcct',JSON.stringify({n:cust.name||'',e:cust.email||''}));else if(!tok)localStorage.removeItem('cpAcct');}catch(e){}
+if(cust)fillForm();
+if(window.cpPaintCart)window.cpPaintCart();
 var pb=$('placeBtn');if(pb&&!pb.disabled)pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';
 if(items.length)renderGrid();
 }
-document.addEventListener('click',function(){var d=$('barDd');if(d)d.classList.remove('open');});
 function closeAuth(){$('authOv').style.display='none';}
  function dlg(html){$('authBody').innerHTML=html;$('authOv').style.display='flex';}
  function openAuth(cb){afterAuth=cb||null;stepEmail('');}
@@ -395,29 +397,31 @@ var dl=$('xDel');if(dl)dl.onclick=function(){confirmBox('Delete your account?','
 }
 function doSignOut(){ap('/shop/auth/logout').catch(function(){}).then(function(){saveTok('');cust=null;acctData=null;goShop();renderBar();notice('You are signed out.');});}
 function cartLines(){return Object.keys(cart).length;}
-function updCnt(){var e=$('barCnt');if(e)e.textContent=cartLines();}
+function updCnt(){if(window.cpPaintCart)window.cpPaintCart();}
 $('authX').onclick=closeAuth;
  $('authOv').addEventListener('click',function(e){if(e.target===$('authOv'))closeAuth();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAuth();});
- function hashOpen(){var h=location.hash||'';if(h.indexOf('#account')===0)openAcct(h.split('/')[1]||'orders');}
+ var pendingCart=false;
+function openCart(){if(!items.length){pendingCart=true;return;}var s=$('cartSec');renderCart();s.style.display='block';$('cartBack').classList.add('open');document.body.classList.add('cart-open');setTimeout(function(){s.classList.add('open');},10);s.scrollTop=0;}
+function closeCart(){var s=$('cartSec');s.classList.remove('open');$('cartBack').classList.remove('open');document.body.classList.remove('cart-open');setTimeout(function(){if(!s.classList.contains('open'))s.style.display='none';},300);}
+function clearHash(){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+function toastAct(msg,label,fn){var n=$('shopToast');if(!n){n=document.createElement('div');n.id='shopToast';n.className='shop-toast';document.body.appendChild(n);}n.innerHTML='';n.appendChild(document.createTextNode(msg+' '));var bt=document.createElement('button');bt.type='button';bt.className='shop-tbtn';bt.textContent=label;bt.onclick=function(){n.style.display='none';fn();};n.appendChild(bt);n.style.display='';clearTimeout(n._t);n._t=setTimeout(function(){n.style.display='none';},6000);}
+$('cartX').onclick=closeCart;$('cartBack').onclick=closeCart;$('cartShopBtn').onclick=closeCart;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('cartSec').classList.contains('open'))closeCart();});
+function hashOpen(){var h=location.hash||'';
+if(h.indexOf('#account')===0)openAcct(h.split('/')[1]||'orders');
+else if(h==='#cart'){clearHash();openCart();}
+else if(h==='#signin'){clearHash();if(!cust)openAuth();else openAcct('orders');}
+else if(h==='#signout'){clearHash();if(cust||tok)doSignOut();}}
+window.addEventListener('hashchange',hashOpen);
 function restore(){if(!tok){hashOpen();return;}ap('/shop/auth/me').then(function(r){cust=r.customer;renderBar();hashOpen();}).catch(function(e){if(e&&e.needLogin)saveTok('');hashOpen();});}
  function boot(){load();loadTok();renderBar();restore();
- fetch(api()+'/shop/catalog').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});}).then(function(j){items=j.items||[];renderGrid();renderCart();if(document.body.classList.contains('in-acct')&&acctData&&cust)renderAcct();}).catch(function(){grid.innerHTML='<p>The shop could not be loaded. Please <a href="quote.html">send us a request</a>.</p>';});}
+ fetch(api()+'/shop/catalog').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});}).then(function(j){items=j.items||[];renderGrid();renderCart();if(document.body.classList.contains('in-acct')&&acctData&&cust)renderAcct();if(pendingCart){pendingCart=false;openCart();}}).catch(function(){grid.innerHTML='<p>The shop could not be loaded. Please <a href="quote.html">send us a request</a>.</p>';});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
 
-<section class="alt howit">
-  <div class="container">
-    <div class="sec-head"><span class="tag">How it works</span><h2 data-cms-rich="pages.shop.fourSimpleSteps">Four simple steps</h2></div>
-    <div class="grid grid-2" style="max-width:900px;">
-      <div class="card"><h3 data-cms-rich="pages.shop.t1ChooseA" style="margin-top:0;">1. Choose a size</h3><p data-cms-rich="pages.shop.pickThePaper">Pick the items you need and add them to your order.</p></div>
-      <div class="card"><h3 data-cms-rich="pages.shop.t2SendA" style="margin-top:0;">2. Enter your details</h3><p data-cms-rich="pages.shop.tellUsThe">Enter your details and choose how you will receive the order. GST is added at checkout.</p></div>
-      <div class="card"><h3 data-cms-rich="pages.shop.t3PayThe" style="margin-top:0;">3. Pay by UPI</h3><p data-cms-rich="pages.shop.workStartsAfter">Pay by UPI app or QR code and enter the UPI reference. We check the payment and confirm your order.</p></div>
-      <div class="card"><h3 data-cms-rich="pages.shop.t4CollectOr" style="margin-top:0;">4. Collect your order</h3><p data-cms-rich="pages.shop.deliveryIsHandled">Collect it from us, send your own courier or transport, or choose delivery by us (a delivery charge is added by PIN code and weight). We pack your order and keep it ready.</p></div>
-    </div>
-  </div>
-</section>
+<section class="howit"><div class="container"><ol class="how-strip"><li><b>1</b><span>Choose your items</span></li><li><b>2</b><span>Sign in and add your details</span></li><li><b>3</b><span>Pay by UPI</span></li><li><b>4</b><span>Collect it or have it delivered</span></li></ol></div></section>
 
 <section class="ctasec">
   <div class="cta-band cta-warm">
