@@ -169,7 +169,7 @@
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
  function inr(n){return '₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
  function load(){try{cart=JSON.parse(localStorage.getItem('cpCart')||'{}')||{};}catch(e){cart={};}}
- function save(){try{localStorage.setItem('cpCart',JSON.stringify(cart));}catch(e){}}
+ function save(){try{localStorage.setItem('cpCart',JSON.stringify(cart));}catch(e){}if(window.cpPaintCart)window.cpPaintCart();}
  function byId(id){for(var i=0;i<items.length;i++)if(items[i].id===id)return items[i];return null;}
  function post(path,body){return fetch(api()+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||'Something went wrong. Please try again.');er.needLogin=!!j.needLogin;throw er;}return j;});});}
  function renderGrid(){
