@@ -330,6 +330,7 @@ body.in-acct #acctSec{padding-top:36px}
     </div>
     <div class="shop-panel" id="stepPay" style="display:none">
       <h2 style="margin-top:0;">Pay by UPI</h2>
+      <p style="margin:0 0 10px;"><button type="button" class="shop-link" id="payBack">&larr; Back to my cart</button></p>
       <p>Order <b id="pOrderNo"></b>. Amount to pay: <b id="pAmount"></b></p>
       <p>Pay to <b id="pUpi"></b> (<span id="pPayee"></span>). On a phone, tap the button. On a computer, scan the QR code with any UPI app.</p>
       <p><a class="btn btn-dark" id="pLink" href="#">Pay with my UPI app</a></p>
@@ -493,16 +494,17 @@ var dA=f==='pickup'?'':(sm?$('cBillAddr').value:$('cAddress').value),dP=f==='pic
 var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
 btn.disabled=true;btn.textContent='Placing your order...';
 post('/shop/order',{token:tok,items:list,fulfilment:f,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:dA,pincode:dP,billingAddress:$('cBillAddr').value,billingPincode:$('cBillPin').value}})
-.then(function(r){order=r;cart={};save();$('stepCart').style.display='none';$('stepPay').style.display='';
+.then(function(r){order=r;$('stepCart').style.display='none';$('stepPay').style.display='';
 $('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
 $('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
 $('cartSec').scrollTop=0;})
 .catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}er.textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';});
 });
+$('payBack').addEventListener('click',function(){var o=order;order=null;if(o&&o.orderId){post('/shop/cancel',{orderId:o.orderId,token:o.token}).catch(function(){});}$('stepPay').style.display='none';$('stepCart').style.display='';var pb=$('placeBtn');pb.disabled=false;pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';renderCart();$('cartSec').scrollTop=0;notice((o&&o.orderNo?'Order '+o.orderNo+' was cancelled because you went back. ':'')+'Your cart is as you left it.');});
 $('paidBtn').addEventListener('click',function(){
   $('payErr').textContent='';var btn=$('paidBtn');btn.disabled=true;
   post('/shop/pay',{orderId:order.orderId,token:order.token,utr:$('pUtr').value})
-  .then(function(r){$('stepPay').style.display='none';$('stepDone').style.display='';$('dOrderNo').textContent=r.orderNo;})
+  .then(function(r){cart={};save();renderCart();$('stepPay').style.display='none';$('stepDone').style.display='';$('dOrderNo').textContent=r.orderNo;})
   .catch(function(e){$('payErr').textContent=e.message;btn.disabled=false;});
  });
  var tok='',cust=null,afterAuth=null;
