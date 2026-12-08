@@ -86,12 +86,13 @@ var sec=document.getElementById('homeShop');if(!sec)return;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function render(items){
   var list=items.filter(function(i){return i.available;});
+  var seen={};list=list.filter(function(i){var g=String(i.variantGroup||'').trim().toLowerCase();if(!g)return true;if(seen[g])return false;seen[g]=1;return true;});
   for(var n=list.length-1;n>0;n--){var r=Math.floor(Math.random()*(n+1));var tmp=list[n];list[n]=list[r];list[r]=tmp;}
   list=list.slice(0,4);
   if(!list.length)return;
   document.getElementById('hsGrid').innerHTML=list.map(function(i){
     var k=encodeURIComponent(i.slug||i.id);
-    return '<a class="hs-card" href="shop.html?p='+k+'"><span class="hs-img"><img src="'+esc(i.image||'logo-square.png')+'" alt="'+esc(i.name)+'" loading="lazy"></span><span class="hs-b"><h3>'+esc(i.name)+'</h3><p>'+esc(i.short)+'</p><span class="hs-go">View product &rarr;</span></span></a>';
+    return '<a class="hs-card" href="shop.html?p='+k+'"><span class="hs-img"><img src="'+esc(i.image||'logo-square.png')+'" alt="'+esc(i.name)+'" loading="lazy"></span><span class="hs-b"><h3>'+esc(i.variantGroup||i.name)+'</h3><p>'+esc(i.short)+'</p><span class="hs-go">View product &rarr;</span></span></a>';
   }).join('');
   sec.style.display='';
 }
