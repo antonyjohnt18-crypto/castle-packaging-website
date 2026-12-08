@@ -86,6 +86,7 @@ var sec=document.getElementById('homeShop');if(!sec)return;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function render(items){
   var list=items.filter(function(i){return i.available;});
+  list=list.map(function(i,n){return {i:i,n:n};}).sort(function(a,b){var oa=a.i.variantOrder==null?9999:a.i.variantOrder,ob=b.i.variantOrder==null?9999:b.i.variantOrder;return (oa-ob)||(a.n-b.n);}).map(function(x){return x.i;});
   var seen={};list=list.filter(function(i){var g=String(i.variantGroup||'').trim().toLowerCase();if(!g)return true;if(seen[g])return false;seen[g]=1;return true;});
   for(var n=list.length-1;n>0;n--){var r=Math.floor(Math.random()*(n+1));var tmp=list[n];list[n]=list[r];list[r]=tmp;}
   list=list.slice(0,4);
