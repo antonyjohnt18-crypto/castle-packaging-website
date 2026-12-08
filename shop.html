@@ -83,7 +83,6 @@
 .shop-err{color:#b3261e;font-size:14px;margin-top:10px}
 .shop-total{font-size:17px}
 .shop-hp{position:absolute;left:-9999px}
-#shopQr{display:flex;justify-content:center;margin:14px 0}
 .shop-err{color:#3a2a05;background:#faf6ec;border-left:4px solid #a9791f;padding:10px 12px;border-radius:6px}
 .shop-err:empty{display:none}
 .shop-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px;padding:10px 14px;border:1px solid #e6dcc0;border-radius:10px;background:#faf6ec;font-size:14px}
@@ -113,7 +112,7 @@
 .shop-panel h2{font-family:Georgia,"Times New Roman",serif}
 .shop-panel th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .shop-form input:focus,.shop-form textarea:focus,.shop-dlg input:focus{outline:2px solid #a9791f;outline-offset:1px;border-color:#a9791f}
-#placeBtn,#paidBtn{margin-top:14px;width:100%;justify-content:center}
+#placeBtn,#rzPayBtn{margin-top:14px;width:100%;justify-content:center}
 @media(max-width:640px){.shop-grid{grid-template-columns:1fr 1fr;gap:12px}.shop-card img{height:140px}.shop-card .b{padding:10px}.shop-buy{flex-wrap:wrap}.shop-buy input{width:100%}.shop-bar{font-size:13px}.shop-panel{padding:14px}}
 @media(max-width:400px){.shop-grid{grid-template-columns:1fr}}
 .stp{display:inline-flex;align-items:center;border:1px solid #bbb;border-radius:8px;overflow:hidden;background:#fff;flex:none}
@@ -337,15 +336,7 @@ body.in-acct #acctSec{padding-top:36px}
         <p class="shop-err" id="rzErr"></p>
         <button class="btn btn-primary" id="rzPayBtn" type="button">Pay now</button>
       </div>
-      <div id="upiBox" style="display:none">
-      <p>Pay to <b id="pUpi"></b> (<span id="pPayee"></span>). On a phone, tap the button. On a computer, scan the QR code with any UPI app.</p>
-      <p><a class="btn btn-dark" id="pLink" href="#">Pay with my UPI app</a></p>
-      <div id="shopQr"></div>
-      <p>After paying, enter the UPI reference number (UTR) from your payment app so we can match your payment.</p>
-      <div class="shop-form"><label class="full">UPI reference number *<input id="pUtr" maxlength="40"></label></div>
-      <p class="shop-err" id="payErr"></p>
-      <button class="btn btn-primary" id="paidBtn" type="button">I have paid</button>
-      </div>
+      
     </div>
     <div class="shop-panel" id="stepDone" style="display:none">
       <h2 style="margin-top:0;">Thank you</h2>
@@ -357,7 +348,6 @@ body.in-acct #acctSec{padding-top:36px}
 <section id="prodSec" style="display:none"><div class="container"><div id="prodBody"></div></div></section>
 <section class="alt" id="acctSec" style="display:none"><div class="container"><div class="acct"><aside class="acct-side" id="acctSide"></aside><div class="acct-main" id="acctMain"></div></div></div></section>
 <div class="shop-ov" id="authOv" style="display:none" role="dialog" aria-modal="true"><div class="shop-dlg"><button type="button" class="shop-x" id="authX" aria-label="Close">&times;</button><div id="authBody"></div></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
  var grid=document.getElementById('shopGrid');if(!grid)return;
@@ -503,10 +493,8 @@ btn.disabled=true;btn.textContent='Placing your order...';
 post('/shop/order',{token:tok,items:list,fulfilment:f,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:dA,pincode:dP,billingAddress:$('cBillAddr').value,billingPincode:$('cBillPin').value}})
 .then(function(r){order=r;$('stepCart').style.display='none';$('stepPay').style.display='';
 $('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);
-if(r.razorpay){$('rzBox').style.display='';$('upiBox').style.display='none';$('rzErr').textContent='';$('rzPayBtn').disabled=false;$('cartSec').scrollTop=0;payNow();}
-else if(r.upi){$('rzBox').style.display='none';$('upiBox').style.display='';$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
-$('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
-$('cartSec').scrollTop=0;}})
+if(r.razorpay){$('rzErr').textContent='';$('rzPayBtn').disabled=false;$('cartSec').scrollTop=0;payNow();}
+else{$('rzErr').textContent='Online payment is not available right now. Please contact us.';}})
 .catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}er.textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay':'Sign in to place your order';});
 });
 function loadRzp(cb){if(window.Razorpay){cb(true);return;}var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=function(){cb(true);};s.onerror=function(){cb(false);};document.head.appendChild(s);}
@@ -530,12 +518,6 @@ function confirmPay(resp){
 }
 $('rzPayBtn').addEventListener('click',payNow);
 $('payBack').addEventListener('click',function(){var o=order;order=null;if(o&&o.orderId){post('/shop/cancel',{orderId:o.orderId,token:o.token}).catch(function(){});}$('stepPay').style.display='none';$('stepCart').style.display='';var pb=$('placeBtn');pb.disabled=false;pb.textContent=cust?'Place order and pay':'Sign in to place your order';renderCart();$('cartSec').scrollTop=0;notice((o&&o.orderNo?'Order '+o.orderNo+' was cancelled because you went back. ':'')+'Your cart is as you left it.');});
-$('paidBtn').addEventListener('click',function(){
-  $('payErr').textContent='';var btn=$('paidBtn');btn.disabled=true;
-  post('/shop/pay',{orderId:order.orderId,token:order.token,utr:$('pUtr').value})
-  .then(function(r){cart={};save();renderCart();$('stepPay').style.display='none';$('stepDone').style.display='';$('dMsg').innerHTML='We have your order <b id="dOrderNo"></b> and payment reference. We will check the payment and contact you on your mobile number to confirm. Please keep your order number.';$('dOrderNo').textContent=r.orderNo;})
-  .catch(function(e){$('payErr').textContent=e.message;btn.disabled=false;});
- });
  var tok='',cust=null,afterAuth=null;
  var STATUS={awaiting_payment:'Awaiting payment',payment_to_verify:'Checking your payment',paid:'Paid',converted:'Being prepared',ready:'Ready',shipped:'On the way',completed:'Completed',cancelled:'Cancelled'};
  function loadTok(){try{tok=localStorage.getItem('cpTok')||'';}catch(e){tok='';}}
