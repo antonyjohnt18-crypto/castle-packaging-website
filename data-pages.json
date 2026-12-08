@@ -34,5 +34,7 @@
     "headline": "Get a Quote",
     "subtext": "Tell us what you need and when. We'll reply with pricing and lead time."
   },
-  "hidden": {}
+  "hidden": {
+    "shop": true
+  }
 }
