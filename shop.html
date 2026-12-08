@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop Now | Castle Packaging — Ready-stock Paper Bags &amp; Covers</title>
-<meta name="description" content="Ready-stock paper bags and paper covers from Castle Packaging, Bengaluru. Choose your items, pay by UPI, and collect from our factory, use your own courier, or have us deliver.">
+<meta name="description" content="Ready-stock paper bags and paper covers from Castle Packaging, Bengaluru. Choose your items, pay online, and collect from our factory, use your own courier, or have us deliver.">
 <link rel="canonical" href="https://www.castlepkg.com/shop.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shop | Castle Packaging">
-<meta property="og:description" content="Ready-stock paper bags and covers. Order online and pay by UPI.">
+<meta property="og:description" content="Ready-stock paper bags and covers. Order online and pay securely.">
 <meta property="og:url" content="https://www.castlepkg.com/shop.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -278,8 +278,8 @@ body.in-acct #acctSec{padding-top:36px}
 </style>
 <section id="shop">
   <div class="container">
-    <div class="shop-top"><h1 data-cms-rich="pages.shop.shopReadyStock">Shop Now</h1><p data-cms-rich="pages.shop.allSizesIn">Choose your items and pay by UPI. Prices are before GST; GST is added at checkout.</p></div>
-    <ul class="shop-trust"><li>Pay securely by UPI</li><li>GST invoice available</li><li>Pickup, your courier, or delivery by us</li><li>Order updates by email</li></ul>
+    <div class="shop-top"><h1 data-cms-rich="pages.shop.shopReadyStock">Shop Now</h1><p data-cms-rich="pages.shop.allSizesIn">Choose your items and pay online. Prices are before GST; GST is added at checkout.</p></div>
+    <ul class="shop-trust"><li>Pay securely online</li><li>GST invoice available</li><li>Pickup, your courier, or delivery by us</li><li>Order updates by email</li></ul>
     
     <div class="shop-grid" id="shopGrid"><p>Loading the shop&hellip;</p></div>
   </div>
@@ -325,13 +325,19 @@ body.in-acct #acctSec{padding-top:36px}
         <label class="co-note">Note for us (optional)<textarea id="cNote" rows="2" maxlength="300"></textarea></label>
         <label class="co-terms"><input type="checkbox" id="cTerms"> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Order Policy</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
         <p class="shop-err" id="shopErr"></p>
-        <button class="btn btn-primary" id="placeBtn" type="button">Place order and pay by UPI</button>
+        <button class="btn btn-primary" id="placeBtn" type="button">Place order and pay</button>
       </div>
     </div>
     <div class="shop-panel" id="stepPay" style="display:none">
-      <h2 style="margin-top:0;">Pay by UPI</h2>
+      <h2 style="margin-top:0;">Pay securely online</h2>
       <p style="margin:0 0 10px;"><button type="button" class="shop-link" id="payBack">&larr; Back to my cart</button></p>
       <p>Order <b id="pOrderNo"></b>. Amount to pay: <b id="pAmount"></b></p>
+      <div id="rzBox">
+        <p>Pay by UPI, card or net banking. Your payment is processed securely by Razorpay. We never see or store your card, UPI or bank details.</p>
+        <p class="shop-err" id="rzErr"></p>
+        <button class="btn btn-primary" id="rzPayBtn" type="button">Pay now</button>
+      </div>
+      <div id="upiBox" style="display:none">
       <p>Pay to <b id="pUpi"></b> (<span id="pPayee"></span>). On a phone, tap the button. On a computer, scan the QR code with any UPI app.</p>
       <p><a class="btn btn-dark" id="pLink" href="#">Pay with my UPI app</a></p>
       <div id="shopQr"></div>
@@ -339,10 +345,11 @@ body.in-acct #acctSec{padding-top:36px}
       <div class="shop-form"><label class="full">UPI reference number *<input id="pUtr" maxlength="40"></label></div>
       <p class="shop-err" id="payErr"></p>
       <button class="btn btn-primary" id="paidBtn" type="button">I have paid</button>
+      </div>
     </div>
     <div class="shop-panel" id="stepDone" style="display:none">
       <h2 style="margin-top:0;">Thank you</h2>
-      <p>We have your order <b id="dOrderNo"></b> and payment reference. We will check the payment and contact you on your mobile number to confirm. Please keep your order number.</p>
+      <p id="dMsg">Thank you. Your payment was received and your order <b id="dOrderNo"></b> is confirmed. We will contact you on your mobile number about pickup or delivery. Please keep your order number.</p>
       <p><a class="btn btn-dark" href="shop.html">Back to the shop</a></p>
     </div>
   </div>
@@ -416,7 +423,7 @@ if(it.short)h+='<p class="pg-short">'+esc(it.short)+'</p>';
 h+=it.available?'<div class="pg-buy">'+stp('pq_'+it.id,1)+'<button class="btn btn-dark" type="button" data-add="'+esc(it.id)+'" data-qin="pq_'+esc(it.id)+'">Add to cart</button><button class="btn btn-primary" type="button" id="pgBuy">Buy now</button></div>':'<p class="shop-note"><b>This item is out of stock right now.</b> <a href="quote.html">Send us a request</a> and we will tell you when it is back.</p>';
 h+='<button type="button" class="shop-link" data-wish="'+esc(it.id)+'">'+(isWish(it.id)?'Saved. Tap to remove':'Save for later')+'</button>';
 h+='<div class="pg-del"><b>Check delivery charge</b><div class="pg-delrow"><input id="pgPin" maxlength="6" inputmode="numeric" placeholder="PIN code"><button class="btn btn-outline" type="button" id="pgChk">Check</button></div><div class="shop-note" id="pgDelMsg">Or collect it from our factory, or use your own courier.</div></div>';
-h+='<ul class="pg-trust"><li>Pay securely by UPI</li><li>GST invoice available</li><li>Pickup, your own courier, or delivery by us</li></ul></div></div>';
+h+='<ul class="pg-trust"><li>Pay securely online</li><li>GST invoice available</li><li>Pickup, your own courier, or delivery by us</li></ul></div></div>';
 h+='<div class="pg-more"><div><h2>Description</h2>'+(paras||'<p>Details for this item will be added soon.</p>')+feats+'</div><div><h2>Details</h2><table class="pg-tbl">'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></div></div>';
 if(rel.length)h+='<div class="pg-rel"><h2>You may also like</h2><div class="shop-grid">'+rel.map(function(x){return cardHtml(x,'rq_');}).join('')+'</div></div>';
 var pb=$('prodBody');pb.innerHTML=h;wireCards(pb);
@@ -460,7 +467,7 @@ $('cartTable').querySelectorAll('[data-rm]').forEach(function(x){x.addEventListe
 function renderTotals(){var t=totals();var d=(fulVal()==='delivery'&&quote)?quote:null;var tot=t.total+(d?d.total:0);
 var g='';Object.keys(t.by).sort(function(x,y){return x-y;}).forEach(function(r){g+='<div class="sum-r"><span>GST @ '+r+'%</span><span>'+inr(t.by[r])+'</span></div>';});
 var wk=0,wOk=true;Object.keys(cart).forEach(function(id){var i=byId(id);if(!i||!(i.weightKg>0))wOk=false;else wk+=i.weightKg*cart[id];});var wrow=wOk&&wk>0?'<div class="sum-r"><span>Order weight (approx.)</span><span>'+wtTxt(wk)+'</span></div>':'';var dl='';if(fulVal()==='delivery'){dl='<div class="sum-r"><span>Delivery charge</span><span>'+(d?inr(d.net):(quoteErr?'Not available':'Enter PIN code'))+'</span></div>'+(d?'<div class="sum-r"><span>GST on delivery @ '+d.gstRate+'%</span><span>'+inr(d.gst)+'</span></div>':'');}
-$('cartTotals').innerHTML='<div class="sum-r"><span>Items (before GST)</span><span>'+inr(t.net)+'</span></div>'+g+wrow+dl+'<div class="sum-r sum-t"><span>Total payable</span><span>'+inr(tot)+'</span></div><p class="shop-note" style="margin:8px 0 0;">All prices in rupees, GST included in the total. You pay by UPI on the next step.</p>';}
+$('cartTotals').innerHTML='<div class="sum-r"><span>Items (before GST)</span><span>'+inr(t.net)+'</span></div>'+g+wrow+dl+'<div class="sum-r sum-t"><span>Total payable</span><span>'+inr(tot)+'</span></div><p class="shop-note" style="margin:8px 0 0;">All prices in rupees, GST included in the total. You pay online on the next step.</p>';}
 var quoteErr='';
 function getQuote(){
 clearTimeout(qTimer);quote=null;quoteErr='';var box=$('delBox');var pin=delPin();
@@ -495,16 +502,38 @@ var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
 btn.disabled=true;btn.textContent='Placing your order...';
 post('/shop/order',{token:tok,items:list,fulfilment:f,note:$('cNote').value,website:$('cWebsite').value,customer:{name:$('cName').value,phone:$('cPhone').value,email:$('cEmail').value,company:$('cCompany').value,gstin:$('cGstin').value,address:dA,pincode:dP,billingAddress:$('cBillAddr').value,billingPincode:$('cBillPin').value}})
 .then(function(r){order=r;$('stepCart').style.display='none';$('stepPay').style.display='';
-$('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
+$('pOrderNo').textContent=r.orderNo;$('pAmount').textContent=inr(r.total);
+if(r.razorpay){$('rzBox').style.display='';$('upiBox').style.display='none';$('rzErr').textContent='';$('rzPayBtn').disabled=false;$('cartSec').scrollTop=0;payNow();}
+else if(r.upi){$('rzBox').style.display='none';$('upiBox').style.display='';$('pUpi').textContent=r.upi.id;$('pPayee').textContent=r.upi.payee;$('pLink').href=r.upi.link;
 $('shopQr').innerHTML='';try{new QRCode($('shopQr'),{text:r.upi.link,width:200,height:200});}catch(e){}
-$('cartSec').scrollTop=0;})
-.catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}er.textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';});
+$('cartSec').scrollTop=0;}})
+.catch(function(e){if(e.needLogin){saveTok('');cust=null;renderBar();openAuth();}er.textContent=e.message;btn.disabled=false;btn.textContent=cust?'Place order and pay':'Sign in to place your order';});
 });
-$('payBack').addEventListener('click',function(){var o=order;order=null;if(o&&o.orderId){post('/shop/cancel',{orderId:o.orderId,token:o.token}).catch(function(){});}$('stepPay').style.display='none';$('stepCart').style.display='';var pb=$('placeBtn');pb.disabled=false;pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';renderCart();$('cartSec').scrollTop=0;notice((o&&o.orderNo?'Order '+o.orderNo+' was cancelled because you went back. ':'')+'Your cart is as you left it.');});
+function loadRzp(cb){if(window.Razorpay){cb(true);return;}var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=function(){cb(true);};s.onerror=function(){cb(false);};document.head.appendChild(s);}
+function payNow(){
+  var o=order;if(!o||!o.razorpay)return;
+  var b=$('rzPayBtn');$('rzErr').textContent='';b.disabled=true;
+  loadRzp(function(ok){
+    if(!ok){$('rzErr').textContent='The payment window could not be loaded. Please check your connection and try again.';b.disabled=false;return;}
+    var rz=new Razorpay({key:o.razorpay.keyId,amount:o.razorpay.amount,currency:o.razorpay.currency||'INR',order_id:o.razorpay.orderId,name:'Castle Packaging',description:'Order '+o.orderNo,
+      prefill:{name:$('cName').value,email:$('cEmail').value,contact:$('cPhone').value},theme:{color:'#b8893b'},
+      handler:function(resp){confirmPay(resp);},modal:{ondismiss:function(){b.disabled=false;}}});
+    rz.on('payment.failed',function(ev){$('rzErr').textContent=(ev&&ev.error&&ev.error.description)||'The payment did not go through. You can try again.';b.disabled=false;});
+    rz.open();
+  });
+}
+function confirmPay(resp){
+  var b=$('rzPayBtn');b.disabled=true;$('rzErr').textContent='Confirming your payment...';
+  post('/shop/razorpay/verify',{orderId:order.orderId,token:order.token,razorpay_payment_id:resp.razorpay_payment_id,razorpay_order_id:resp.razorpay_order_id,razorpay_signature:resp.razorpay_signature})
+  .then(function(r){cart={};save();renderCart();$('stepPay').style.display='none';$('stepDone').style.display='';$('dOrderNo').textContent=r.orderNo;})
+  .catch(function(e){$('rzErr').textContent=e.message;});
+}
+$('rzPayBtn').addEventListener('click',payNow);
+$('payBack').addEventListener('click',function(){var o=order;order=null;if(o&&o.orderId){post('/shop/cancel',{orderId:o.orderId,token:o.token}).catch(function(){});}$('stepPay').style.display='none';$('stepCart').style.display='';var pb=$('placeBtn');pb.disabled=false;pb.textContent=cust?'Place order and pay':'Sign in to place your order';renderCart();$('cartSec').scrollTop=0;notice((o&&o.orderNo?'Order '+o.orderNo+' was cancelled because you went back. ':'')+'Your cart is as you left it.');});
 $('paidBtn').addEventListener('click',function(){
   $('payErr').textContent='';var btn=$('paidBtn');btn.disabled=true;
   post('/shop/pay',{orderId:order.orderId,token:order.token,utr:$('pUtr').value})
-  .then(function(r){cart={};save();renderCart();$('stepPay').style.display='none';$('stepDone').style.display='';$('dOrderNo').textContent=r.orderNo;})
+  .then(function(r){cart={};save();renderCart();$('stepPay').style.display='none';$('stepDone').style.display='';$('dMsg').innerHTML='We have your order <b id="dOrderNo"></b> and payment reference. We will check the payment and contact you on your mobile number to confirm. Please keep your order number.';$('dOrderNo').textContent=r.orderNo;})
   .catch(function(e){$('payErr').textContent=e.message;btn.disabled=false;});
  });
  var tok='',cust=null,afterAuth=null;
@@ -520,7 +549,7 @@ function renderBar(){
 try{if(cust)localStorage.setItem('cpAcct',JSON.stringify({n:cust.name||'',e:cust.email||''}));else if(!tok)localStorage.removeItem('cpAcct');}catch(e){}
 if(cust)fillForm();
 if(window.cpPaintCart)window.cpPaintCart();
-var pb=$('placeBtn');if(pb&&!pb.disabled)pb.textContent=cust?'Place order and pay by UPI':'Sign in to place your order';
+var pb=$('placeBtn');if(pb&&!pb.disabled)pb.textContent=cust?'Place order and pay':'Sign in to place your order';
 if(items.length)renderGrid();
 }
 function closeAuth(){$('authOv').style.display='none';}
@@ -565,7 +594,7 @@ var idx={awaiting_payment:0,payment_to_verify:0,paid:1,converted:2,ready:del?2:3
 return {labels:labels,idx:idx==null?0:idx,del:del,own:own};
 }
 function noteFor(o,s){
-var m={awaiting_payment:'Payment pending. Pay by UPI and enter your payment reference to confirm this order.',payment_to_verify:'We have your payment reference and are checking it. Payments are checked during our working hours.',paid:'Payment confirmed. We are getting your order ready.',converted:'Your order is being prepared.',shipped:'Your parcel is on the way.',completed:s.del?'Delivered. Thank you for ordering with Castle Packaging.':'Completed. Thank you for ordering with Castle Packaging.',cancelled:'This order was cancelled.'};
+var m={awaiting_payment:'Payment not completed yet. If money was deducted from your account, this order will be confirmed automatically or the amount will be returned to you.',payment_to_verify:'We have your payment reference and are checking it. Payments are checked during our working hours.',paid:'Payment confirmed. We are getting your order ready.',converted:'Your order is being prepared.',shipped:'Your parcel is on the way.',completed:s.del?'Delivered. Thank you for ordering with Castle Packaging.':'Completed. Thank you for ordering with Castle Packaging.',cancelled:'This order was cancelled.'};
 if(o.status==='ready')return s.del?'Packed. We will email you the tracking number when it is dispatched.':(s.own?'Your order is ready for your courier or transport to collect.':'Your order is ready. You can collect it from our factory.');
 return m[o.status]||'';
 }
@@ -623,7 +652,7 @@ function restore(){if(!tok){hashOpen();return;}ap('/shop/auth/me').then(function
 })();
 </script>
 
-<section class="howit"><div class="container"><ol class="how-strip"><li><b>1</b><span>Choose your items</span></li><li><b>2</b><span>Sign in and add your details</span></li><li><b>3</b><span>Pay by UPI</span></li><li><b>4</b><span>Collect it or have it delivered</span></li></ol></div></section>
+<section class="howit"><div class="container"><ol class="how-strip"><li><b>1</b><span>Choose your items</span></li><li><b>2</b><span>Sign in and add your details</span></li><li><b>3</b><span>Pay online</span></li><li><b>4</b><span>Collect it or have it delivered</span></li></ol></div></section>
 
 <section class="ctasec">
   <div class="cta-band cta-warm">
