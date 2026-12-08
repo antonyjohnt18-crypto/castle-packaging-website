@@ -388,6 +388,7 @@ curProd=it;setView('product');renderProduct(it);
 if(push){try{history.pushState(null,'','shop.html?p='+encodeURIComponent(key(it)));}catch(e){}}
 document.title=it.name+' | Castle Packaging';window.scrollTo(0,0);
 }
+function wtTxt(k){k=Number(k)||0;return k<1?Math.round(k*1000)+' g':(Math.round(k*100)/100)+' kg';}
 function renderProduct(it){
 var imgs=(it.images&&it.images.length)?it.images:(it.image?[it.image]:[]);
 var main=imgs[0]||'logo-square.png';
@@ -395,12 +396,12 @@ var th=imgs.length>1?'<div class="pg-th">'+imgs.map(function(u,n){return '<butto
 var off=pctOff(it),incl=it.price*(1+it.gstRate/100);
 var paras=String(it.full||it.short||'').split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return '<p>'+esc(x)+'</p>';}).join('');
 var feats=(it.features&&it.features.length)?'<h3>Key features</h3><ul class="pg-ul">'+it.features.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>':'';
-var rows=[['Item code',it.code],['Category',it.group],['Sold per',it.unit],['GST rate',it.gstRate+'%'],['Availability',it.available?'In stock':'Out of stock']].filter(function(r){return r[1];});
+var rows=[['Item code',it.code],['Category',it.group],['Sold per',it.unit],['Weight',(it.weightKg>0?wtTxt(it.weightKg)+(it.unit?' per '+it.unit:''):'')],['GST rate',it.gstRate+'%'],['Availability',it.available?'In stock':'Out of stock']].filter(function(r){return r[1];});
 var rel=items.filter(function(x){return x.id!==it.id;}).sort(function(x,y){return ((y.group&&y.group===it.group)?1:0)-((x.group&&x.group===it.group)?1:0);}).slice(0,4);
 var h='<nav class="pg-bc"><a href="shop.html" data-shop="1">Shop Now</a> &rsaquo; <span>'+esc(it.name)+'</span></nav>';
 h+='<div class="pg"><div class="pg-gal"><div class="pg-main" id="pgMain"><img id="pgImg" src="'+esc(main)+'" alt="'+esc(it.name)+'">'+(off?'<span class="rib">'+off+'% off</span>':'')+'</div>'+th+'</div>';
 h+='<div class="pg-info"><h1>'+esc(it.name)+'</h1><div class="pg-badges"><span class="pg-bdg'+(it.available?'':' no')+'">'+(it.available?'In stock':'Out of stock')+'</span>'+(off?'<span class="pg-bdg off">Save '+off+'%</span>':'')+'</div>';
-h+='<div class="pg-price"><b>'+inr(it.price)+'</b>'+(it.was?'<s>'+inr(it.was)+'</s>':'')+(it.unit?'<span>per '+esc(it.unit)+'</span>':'')+'</div><div class="shop-note">plus '+it.gstRate+'% GST &middot; '+inr(incl)+' per '+esc(it.unit||'unit')+' including GST</div>';
+h+='<div class="pg-price"><b>'+inr(it.price)+'</b>'+(it.was?'<s>'+inr(it.was)+'</s>':'')+(it.unit?'<span>per '+esc(it.unit)+'</span>':'')+'</div><div class="shop-note">plus '+it.gstRate+'% GST &middot; '+inr(incl)+' per '+esc(it.unit||'unit')+' including GST</div>'+(it.weightKg>0?'<div class="shop-note">Weight: '+wtTxt(it.weightKg)+(it.unit?' per '+esc(it.unit):'')+'</div>':'');
 if(it.short)h+='<p class="pg-short">'+esc(it.short)+'</p>';
 h+=it.available?'<div class="pg-buy">'+stp('pq_'+it.id,1)+'<button class="btn btn-dark" type="button" data-add="'+esc(it.id)+'" data-qin="pq_'+esc(it.id)+'">Add to cart</button><button class="btn btn-primary" type="button" id="pgBuy">Buy now</button></div>':'<p class="shop-note"><b>This item is out of stock right now.</b> <a href="quote.html">Send us a request</a> and we will tell you when it is back.</p>';
 h+='<button type="button" class="shop-link" data-wish="'+esc(it.id)+'">'+(isWish(it.id)?'Saved. Tap to remove':'Save for later')+'</button>';
@@ -439,7 +440,7 @@ $('cartCount').textContent=ids.length?'('+ids.length+(ids.length===1?' item':' i
 if(!ids.length){$('cartTable').innerHTML='';$('cartTotals').innerHTML='';return;}
 var h='<div class="ci-head"><span>Item</span><span>Qty</span><span class="n">GST</span><span class="n">Amount</span><span></span></div>';
 ids.forEach(function(id){var i=byId(id);var net=Math.round(i.price*cart[id]*100)/100;var g=Math.round(net*i.gstRate)/100;var k=esc(key(i));
-h+='<div class="ci-row"><div class="ci-name"><img class="ci-img" src="'+esc(i.image||'logo-square.png')+'" alt=""><div><a class="ci-lnk" href="shop.html?p='+encodeURIComponent(key(i))+'" data-open="'+k+'">'+esc(i.name)+'</a><span class="shop-note">'+inr(i.price)+(i.unit?' per '+esc(i.unit):'')+'</span></div></div><div data-l="Qty">'+stp('cq_'+id,cart[id],' data-q="'+esc(id)+'"')+'</div><div class="n" data-l="GST">'+i.gstRate+'%<br><span class="shop-note">'+inr(g)+'</span></div><div class="n" data-l="Amount"><b>'+inr(net+g)+'</b><br><span class="shop-note">'+inr(net)+' + GST</span></div><div class="ci-d"><button type="button" class="ci-del" data-rm="'+esc(id)+'" aria-label="Remove '+esc(i.name)+'" title="Remove"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>';});
+h+='<div class="ci-row"><div class="ci-name"><img class="ci-img" src="'+esc(i.image||'logo-square.png')+'" alt=""><div><a class="ci-lnk" href="shop.html?p='+encodeURIComponent(key(i))+'" data-open="'+k+'">'+esc(i.name)+'</a><span class="shop-note">'+inr(i.price)+(i.unit?' per '+esc(i.unit):'')+(i.weightKg>0?' &middot; '+wtTxt(i.weightKg)+' each':'')+'</span></div></div><div data-l="Qty">'+stp('cq_'+id,cart[id],' data-q="'+esc(id)+'"')+'</div><div class="n" data-l="GST">'+i.gstRate+'%<br><span class="shop-note">'+inr(g)+'</span></div><div class="n" data-l="Amount"><b>'+inr(net+g)+'</b><br><span class="shop-note">'+inr(net)+' + GST</span></div><div class="ci-d"><button type="button" class="ci-del" data-rm="'+esc(id)+'" aria-label="Remove '+esc(i.name)+'" title="Remove"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>';});
 $('cartTable').innerHTML=h;
 renderTotals();if(fulVal()==='delivery')getQuote();
 $('cartTable').querySelectorAll('[data-q]').forEach(function(x){x.addEventListener('change',function(){var q=Math.floor(Number(x.value));if(q>=1){cart[x.getAttribute('data-q')]=Math.min(10000,q);}save();renderCart();});});
@@ -447,15 +448,16 @@ $('cartTable').querySelectorAll('[data-rm]').forEach(function(x){x.addEventListe
 }
 function renderTotals(){var t=totals();var d=(fulVal()==='delivery'&&quote)?quote:null;var tot=t.total+(d?d.total:0);
 var g='';Object.keys(t.by).sort(function(x,y){return x-y;}).forEach(function(r){g+='<div class="sum-r"><span>GST @ '+r+'%</span><span>'+inr(t.by[r])+'</span></div>';});
-var dl='';if(fulVal()==='delivery'){dl='<div class="sum-r"><span>Delivery charge</span><span>'+(d?inr(d.net):'Enter PIN code')+'</span></div>'+(d?'<div class="sum-r"><span>GST on delivery @ '+d.gstRate+'%</span><span>'+inr(d.gst)+'</span></div>':'');}
-$('cartTotals').innerHTML='<div class="sum-r"><span>Items (before GST)</span><span>'+inr(t.net)+'</span></div>'+g+dl+'<div class="sum-r sum-t"><span>Total payable</span><span>'+inr(tot)+'</span></div><p class="shop-note" style="margin:8px 0 0;">All prices in rupees, GST included in the total. You pay by UPI on the next step.</p>';}
+var wk=0,wOk=true;Object.keys(cart).forEach(function(id){var i=byId(id);if(!i||!(i.weightKg>0))wOk=false;else wk+=i.weightKg*cart[id];});var wrow=wOk&&wk>0?'<div class="sum-r"><span>Order weight (approx.)</span><span>'+wtTxt(wk)+'</span></div>':'';var dl='';if(fulVal()==='delivery'){dl='<div class="sum-r"><span>Delivery charge</span><span>'+(d?inr(d.net):(quoteErr?'Not available':'Enter PIN code'))+'</span></div>'+(d?'<div class="sum-r"><span>GST on delivery @ '+d.gstRate+'%</span><span>'+inr(d.gst)+'</span></div>':'');}
+$('cartTotals').innerHTML='<div class="sum-r"><span>Items (before GST)</span><span>'+inr(t.net)+'</span></div>'+g+wrow+dl+'<div class="sum-r sum-t"><span>Total payable</span><span>'+inr(tot)+'</span></div><p class="shop-note" style="margin:8px 0 0;">All prices in rupees, GST included in the total. You pay by UPI on the next step.</p>';}
+var quoteErr='';
 function getQuote(){
-clearTimeout(qTimer);quote=null;var box=$('delBox');var pin=delPin();
+clearTimeout(qTimer);quote=null;quoteErr='';var box=$('delBox');var pin=delPin();
 if(!Object.keys(cart).length)return;
 if(pin.length!==6){box.textContent='Enter the 6-digit PIN code to see the delivery charge.';renderTotals();return;}
 box.textContent='Checking the delivery charge...';
 qTimer=setTimeout(function(){
-post('/shop/delivery-quote',{items:Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};}),pincode:pin}).then(function(q){quote=q;box.innerHTML='Delivery to PIN '+esc(pin)+' ('+esc(q.zone)+', about '+q.weightKg+' kg): <b>'+inr(q.net)+'</b> + '+q.gstRate+'% GST '+inr(q.gst)+' = <b>'+inr(q.total)+'</b>';renderTotals();}).catch(function(e){quote=null;box.textContent=e.message;renderTotals();});
+post('/shop/delivery-quote',{items:Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};}),pincode:pin}).then(function(q){quote=q;box.innerHTML='Delivery to PIN '+esc(pin)+' ('+esc(q.zone)+', about '+q.weightKg+' kg): <b>'+inr(q.net)+'</b> + '+q.gstRate+'% GST '+inr(q.gst)+' = <b>'+inr(q.total)+'</b>';renderTotals();}).catch(function(e){quote=null;quoteErr=e.message||'Not available';box.textContent=e.message;renderTotals();});
 },300);
 }
 function applyFul(){var f=fulVal();
@@ -475,7 +477,7 @@ var f=fulVal(),sm=same();
 if(!$('cName').value.trim()||!$('cPhone').value.trim()){er.textContent='Please enter your name and mobile number.';return;}
 if(!$('cBillAddr').value.trim()||$('cBillPin').value.replace(/\D/g,'').length!==6){er.textContent='Please enter your billing address and a 6-digit PIN code.';return;}
 if(f!=='pickup'&&!sm&&(!$('cAddress').value.trim()||$('cPin').value.replace(/\D/g,'').length!==6)){er.textContent='Please enter the address and 6-digit PIN code for '+(f==='delivery'?'delivery':'your courier')+'.';return;}
-if(f==='delivery'&&!quote){er.textContent='Please enter a valid PIN code to see the delivery charge before placing the order.';return;}
+if(f==='delivery'&&!quote){er.textContent=quoteErr||'Please enter a valid PIN code to see the delivery charge before placing the order.';return;}
 if(!$('cTerms').checked){er.textContent='Please accept the Terms & Order Policy to continue.';return;}
 var dA=f==='pickup'?'':(sm?$('cBillAddr').value:$('cAddress').value),dP=f==='pickup'?'':(sm?$('cBillPin').value:$('cPin').value);
 var list=Object.keys(cart).map(function(id){return {id:id,qty:cart[id]};});
